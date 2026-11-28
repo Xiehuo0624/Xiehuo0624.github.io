@@ -1876,7 +1876,7 @@ console.log('=== 十九、首访幕布：无 JS 不出现、首次出现、关�
     use: (document.querySelector('#intro .intro-use') || {}).textContent
   }))()`);
   check('中文页：身份文案是中文', zhState.line, '声音艺术、乐器设计与交互作品');
-  check('中文页：使用说明是中文', zhState.use, '点开一张卡片看作品，把它甩到一边看下一张。');
+  check('中文页：使用说明是中文', zhState.use, '点开卡片阅读作品详情，拖动以选择卡片');
 }
 
 console.log('\n================ 结果 ================');
