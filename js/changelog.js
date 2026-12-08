@@ -15,6 +15,18 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
    * ======================================================== */
   const entries = [
     {
+      date: '2026-11-29',
+      title: {
+        zh: '作品页两处引文改正，van Eck 的 van 改小写',
+        en: 'Work pages: quotes completed and sourced, van Eck lowercased'
+      },
+      brief: {
+        zh: '作品页四处 van Eck 改小写；Mixer 引文补全后半句，Electrical Walks 引文注明出自 electricalwalks.org 并改用官方 en dash。',
+        en: 'van Eck loses its capital V; the Mixer quote runs to the end; the Electrical Walks quote names electricalwalks.org as its source and keeps the original en dash.'
+      },
+      media: ''
+    },
+    {
       date: '2026-11-28',
       title: {
         zh: '首访幕布：作品图随机拼成背景墙，前面一块展签式文字',
