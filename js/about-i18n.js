@@ -13,7 +13,7 @@ App.ABOUT_I18N = {
        第 3 段 当前工作（模块合成器 / 乐器界面 / 媒介与算法 / 两件作品）
        第 4 段 履历与分工
        第 5 段 希望大家都幸福，沿用 2026.06.10
-     第 1–4 段组日期 2026.11.13；第 5 段 2026.06.10。
+     第 1–4 段组日期 2026.12.08（2026.12.08 按学校证明把毕业时间从 6 月改为 7 月）；第 5 段 2026.06.10。
      文末另有一个折叠的「原版 About」：重写前 HEAD 里的 8 段版（含 2026.06.10 / 2026.06.24
      两个日期），默认收起；oldBio* / oldDate* 即那 8 段原文，逐字保留，不做润色。
      verify 第九节的「无 JS 也有 N 段」只数 .bio 的直接子 p（5 段），折叠区里的 p 不计入。 */
@@ -22,8 +22,8 @@ App.ABOUT_I18N = {
     en: 'Xiehuo — also Cao Haoxuan, Cao Tianyu, Jerry. Born in Hefei on 24 June 2004; now based in Shanghai.'
   },
   bio2: {
-    zh: '自 2023 年起就读于上海音乐学院音乐工程系，艺术与科技（音乐科技与艺术）专业。现在大四，预计 2027 年 6 月毕业。',
-    en: 'Studying Arts and Technology (specialism: Music Technology and Arts) in the Department of Music Engineering at the Shanghai Conservatory of Music since 2023. Currently a fourth-year student; expected to graduate in June 2027.'
+    zh: '自 2023 年起就读于上海音乐学院音乐工程系，艺术与科技（音乐科技与艺术）专业。现在大四，预计 2027 年 7 月毕业。',
+    en: 'Studying Arts and Technology (specialism: Music Technology and Arts) in the Department of Music Engineering at the Shanghai Conservatory of Music since 2023. Currently a fourth-year student; expected to graduate in July 2027.'
   },
   bio3: {
     zh: '当前的工作主要包括模块合成器和乐器界面设计，包括设计与生产 Eurorack 格式的模块合成器。在 2023–2025 年间与 Ciiyte 共同设计了一款 6U104HP 的模块合成器机箱，当前也正在设计一些数字和模拟的模块合成器硬件。其余工作则主要是非传统声音媒介与算法的探索——电磁场、房间、线缆、拼接合成、神经网络等。作品包括 THE INDUCTION MIXER 和 riverrun：一台靠电磁感应演奏的混音器和基于它创作的《芬尼根的守灵夜》交互性有声书等。',
@@ -33,7 +33,7 @@ App.ABOUT_I18N = {
     zh: '作品在上海国际乐器展（2024、2025）、交流方式（2024、2025）、Trigger、antianti、Cedar Land 等活动、场地展出与演出过。部分作品与钢铁大腿、Allen、闫开、Ciiyte 等人合作完成，具体分工请查看作品页。',
     en: 'Works have been shown and performed at Music China (2024, 2025), Modular Commune (2024, 2025), Trigger, antianti, Cedar Land and other events and venues. Some of the works were made in collaboration with 钢铁大腿, Allen, 闫开, Ciiyte and others; the credits are on each work\'s page.'
   },
-  updated: { zh:'2026.11.13', en:'2026.11.13' },
+  updated: { zh:'2026.12.08', en:'2026.12.08' },
   bio5: {
     zh: '希望大家都幸福。',
     en: 'I hope everyone is happy.'

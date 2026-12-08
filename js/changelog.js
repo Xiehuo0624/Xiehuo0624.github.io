@@ -15,6 +15,18 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
    * ======================================================== */
   const entries = [
     {
+      date: '2026-12-08',
+      title: {
+        zh: '关于页毕业时间改为 2027 年 7 月，站版 CV 同步换新',
+        en: 'About page: graduation corrected to July 2027; site CV updated'
+      },
+      brief: {
+        zh: '关于页毕业时间改为 2027 年 7 月；站版 CV 同步换新，学历行改为 July 2027。',
+        en: 'Graduation is now July 2027 on the About page; the site CV is replaced, its education line matching.'
+      },
+      media: ''
+    },
+    {
       date: '2026-11-29',
       title: {
         zh: '作品页两处引文改正，van Eck 的 van 改小写',
