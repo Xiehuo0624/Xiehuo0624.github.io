@@ -131,11 +131,13 @@
 | 鼠标拖拽翻牌 | 卡片堆上按住左键拖动，松手时主导轴位移 ≥ `50px` 翻牌（与触摸共用 `js/index.js` 的 `swipeBy()`，方向规则一致：左/上＝下一张，右/下＝上一张）。防误触：只在卡片堆起手、只认左键；位移 < `8px` 仍是点击；进入拖拽后松手不足 `50px` 不翻牌并丢弃随后的 click | 同左（触屏走触摸手势） |
 | 拖拽光标 | 手势成立后 `#stack` 加 `.dragging` → 卡片光标 `pointer` → `grabbing`，松手/失焦恢复 | 同左 |
 | 悬停展签（2026-10-09 立） | 悬停**任意**一张卡片（含扇形里露出的那道窄条）时，卡片**下方**出现两行：第一行作品名（复用该卡的 `cardXxx` 键）、第二行「年份 · 形态」（`labelXxx`，取自作品页信息栏）。样式：白底、`3px solid var(--rule)` 硬边、`12px/1.5`，事实行 `11px` 且 `--muted`，宽自适应（`max-width:min(560px,100vw−40px)`）。时序：进入前 **150ms 停留**（扫过扇形不闪牌）→ 90ms 淡入；离开 90ms 收掉；`prefers-reduced-motion` 下无过渡。约束：`pointer-events:none` 不吃指针；**三道门**决定出现与否 —— `@media (any-pointer:fine)`（纯触摸设备不出现）、`min-width:769px`（DevTools 手机模拟与窄窗口里指针仍是鼠标，不按宽度断会把展签漏进移动尺寸）、`html.touch-input`（手指按下时挂上、鼠标一动摘掉：触屏笔记本的 `any-pointer:fine` 恒为真，媒体查询分不出手指与鼠标，只有 `pointerdown` 的 `pointerType` 分得清）；`.card` 的 `overflow` 因此由 `hidden` 改为 `visible`（图片 `object-fit:cover` 自身裁剪，不受影响）。**位置只能放卡片下方**：放上方时下层卡片的展签会被顶层卡片的画面盖掉底边（1440×900、8 张卡实测第 4 张被盖 6px、最深约 15px），因为卡片各带内联 `z-index`、各成层叠上下文，子元素逃不出去 | 同左（纯触摸设备不出现，键盘也不出；触屏笔记本用手指操作时同样不出现） |
+| 悬停上抬（2026-12-09 加） | 桌面端悬停**任意**一张卡片时，视觉层（`.card-inner`：边框、背景、画面、展签）上抬 **6px**，`translate 60ms ease-out`；`.card` 本身留在原位当固定命中盒。门限与展签一致（`any-pointer:fine` + `min-width:769px` + 非 `html.touch-input`）。**按下与置顶动画期间先收回**：`js/index.js` 在 `.stack-wrap` 上挂 `.is-lift-paused`，置顶落定后若指针已不在新顶层卡片上（点露出的边条时必然如此）则保持平放、等下一次鼠标移动再恢复；否则会抬起旁边那张（实测）。点击与翻牌仍读 `.card`，视觉层不参与位移计算；`prefers-reduced-motion` 下整条不生效。 | 不出现（纯触摸设备没有 hover；窄窗口同样关掉） |
 | 点击下层卡片（2026-10-09 立） | 点最顶层卡片＝打开作品页（鼠标与触摸都保留 —— 触摸端这是唯一的进入路径）；点**其他**卡片＝把那张**置顶**（移到 DOM 末尾＝视觉最上层，其余向后让一格），**只对鼠标生效**：`pointerdown` 记下 `pointerType`，触摸点击直接返回，**既不置顶也不翻牌**（手指划到一半的误触最容易被当成点击，不该顺手改动牌堆）。动画「卡片优先」错峰：被点的这张立刻起步、其余延后 `120ms`，都是 `300ms ease-out`；被点卡片靠 FLIP 三步（钉回旧位置 → 强制重排 `void offsetHeight` → 放开过渡）滑到位 —— 少了 FLIP 会**瞬移**（`stack.append()` 之后浏览器不把这次变化算作同一次过渡；实测 82ms 还在 x=47.14、151ms 已是 0）。拖拽收尾的那次 click 仍被 `suppressClick` 丢弃，所以「拖了一下没到 50px」既不开页也不置顶；`prefers-reduced-motion` 下两种时长都归零 | 同左（触屏走触摸手势；手指点下层卡片不置顶、也不翻牌） |
+| 卡片进入声（2026-12-09 定） | 首页**完全无声**：翻页、滚轮、方向键、点下层卡片置顶、悬停都不响；旧的 `[♪]` 开关与 `localStorage['cardSoundMuted']` 已删除。声音只发生在**点顶层卡片进入作品页**时：首页 `js/index.js` 把作品 id 写进 `sessionStorage['cardEntrySound']`，作品页由 `js/card-sound-entry.js` 读标记并播该作品的进入声。8 条在 `audio/cards/<id>.mp3`，合计 **302,850 字节**；Spectral Dissector **7.20s**（《习作》75.30–82.50s，作者指定不砍），其余 **2.50s**。来源：5 件作品母版/混音、Spectral 习作、THE INDUCTION MIXER 的真实城市电磁场录音 U4（Besançon 停车缴费机，Public Domain Mark 1.0）、6U104HP 开关+电源嗡鸣（合成）。8 条统一 loudnorm 到约 −20 LUFS；WWHBH 先压缩再归一并避免过轻。播完/离开页面立即 `ctx.close()`，防止连看多件后 AudioContext 累积把新声卡在 suspended；被自动播放拦住时退回页面首次 `pointerdown`/`keydown`/`touchend` 补播。直开作品页不响、不请求音频。代码 `js/card-sound-entry.js`、首页交接在 `js/index.js`；verify 第二十节 | 同左（手机没有悬停，只有点进作品页时响） |
 
 ### 卡片封面图
 
-每张卡片为 `card-fallback`（文字层，白底）+ `card-label`（悬停展签层，2026-10-09 加，见 §3 表格）+ `card-image`（图片层，`object-fit:cover` 盖住文字）三层结构。无图片的卡片仅显示文字 fallback。
+每张卡片由 `.card`（固定命中盒，2026-12-09 起不再画边框/背景）+ `.card-inner`（视觉层：`3px` 硬边与底色，悬停上抬只动这一层）+ 里面的 `card-fallback`（文字层，白底）+ `card-label`（悬停展签层，2026-10-09 加，见 §3 表格）+ `card-image`（图片层，`object-fit:cover` 盖住文字）构成。无图片的卡片仅显示文字 fallback。
 
 | 卡片 | 封面图 | 说明 |
 |------|--------|------|
@@ -598,7 +600,7 @@ const sub = ((project.subtitle || project.brief || {})[App.I18n.currentLang]) ||
 
 ### 7c. Ecce 布局（顶部单图 + 可选音频 + 文字）
 
-顶部一张全宽图、下方文字的纵向布局；若项目带 `audio` 字段，则在图下嵌入 HTML5 音频。图片来自 `project.media`（`type:'image'`），音频来自 `project.audio`，均由 `js/project.js` 的 ecce 分支动态渲染（无 audio 字段则不渲染音频，如 SPECTRAL DISSECTOR）。
+顶部一张全宽图、下方文字的纵向布局；若项目带 `audio` 字段，则在图下嵌入 HTML5 音频。图片来自 `project.media`（`type:'image'`），音频来自 `project.audio`，均由 `js/project.js` 的 ecce 分支动态渲染（无 audio 字段则不渲染音频）。**SPECTRAL DISSECTOR 的《习作》录音不走这条**：它写在 `data/spectral-dissector/{zh,en}.html` 正文末尾的 `<audio class="work-audio" controls preload="none">` 里（2026-12-09 作者定「加在最后」），因此页面没有顶部 `.ecce-audio`，verify 第一节另有专门断言（录音在 `#ecce-desc` 内、`.ecce-audio` 为 0）。
 
 | 属性 | 桌面端 | 移动端 |
 |------|--------|--------|
@@ -608,6 +610,30 @@ const sub = ((project.subtitle || project.brief || {})[App.I18n.currentLang]) ||
 | 文字区 padding | `24px 0 0` | 同左 |
 | 文字区最大宽 | `800px` | 同左 |
 | 正文行高（`#ecce-desc`） | `2.4` | `2.0` |
+
+### 7c-补. 正文内联 SVG 技术图（2026-12-09 立）
+
+正文里需要「图」而不是「照片」时（目前唯一一例：SPECTRAL DISSECTOR 技术介绍里的信号链图，`data/spectral-dissector/{zh,en}.html`），**内联进正文 HTML，不做成独立图片文件**。三条判据，缺一条就不成立：
+
+1. **图里的字要用站内字体**。外部 `<img>` 里的 SVG 拿不到页面的 `@font-face`，中文会静默落到系统字体；内联 SVG 的文字与正文共用同一套字体栈，字重、字距、混排都一致。
+2. **深色模式要自动反色**。线、框、箭头、文字全部用 `currentColor`（次要信息用 `fill-opacity`），`--fg` 一翻整张图跟着翻：不需要第二份深色图，也不需要 `filter:invert()`。**图内不写任何字面色值**——与 §1「颜色只在 `css/base.css` 定义」是同一条纪律。
+3. **不新增资源与请求**。图随 `data/<id>/<lang>.html` 一起烤进生成页，不产生图片请求。
+
+写法约定：
+
+| 项 | 约定 |
+|---|---|
+| 中英文 | 各一份（`data/<id>/{zh,en}.html`），**几何完全相同、只换文字**；改图两处同步 |
+| 尺寸 | 根 `viewBox` 按 `#ecce-desc` 的 `800px` 宽设计（1 单位 ≈ 桌面 1px），`width="100%"` + `height:auto`；不写死像素高度 |
+| 样式 | 不要用 `<style>`（内联进文档会污染全站作用域）；尺寸/颜色/字重一律写属性 |
+| 字距 | 根组写 `letter-spacing="0"`：`#ecce-desc` 的 `0.5px` 字距会继承进 SVG，把拉丁字宽悄悄撑开 |
+| 可访问性 | `role="img"` + `<title>` / `<desc>`，`aria-labelledby` 引用二者；中英各一份标题，不共用中文 |
+| 分段 | 正文前后用 `<br><br>`（本页正文是 `<br>` 分段而非 `<p>`），图前加一句引导语；**不要**用 `<figure>/<figcaption>`——那套只服务于 Gallery 的图注体系（§7e） |
+| 字体链 | 图内新增的中文字会进入主字体子集：改完中文照「主字体 URL 的一致性」（§9）跑 `python3 scripts/gen-cjk-main.py`，再跑 `coverage.mjs` |
+
+**不要改回外链 SVG 或 WebP**：外链 SVG 丢字体、深色要双份；WebP 会把字栅格化（缩放糊、不可选），深色同样要双份且 2x 体积大。
+
+2026-12-09 实测：1440 宽下按 800px 1:1 渲染、无溢出；`Emulation.setEmulatedMedia` 切深色后线与字全部反转、无白底块；作品页原地换语言后图同步换成另一种语言的标注（文档里 svg 数量恒为 1，无另一语言残留）；`gen-projects.mjs --check` 18 个产物无漂移；`gen-cjk-main.py --check` 报 1361 个中日韩字符一致（本次未新增字形、未切字体、未改字体版本号），`coverage.mjs` 全站缺字 0。
 
 ### 7d. Edge 布局（视频 + 文字，上下排列）
 
@@ -911,8 +937,10 @@ defer 脚本要等全部脚本下载完、文档解析结束后才执行，那�
 │   └── riverrun-poster.webp   封面帧（1280×720，108KB），<video poster> 用
 │
 ├── audio/                        音频资源
+│   ├── cards/                   进入作品页音效 8 条（Spectral 7.2s，其余 2.5s，合计 302,850 字节）
 │   ├── ecce-homo.m4a
 │   ├── the-just-type-study.m4a
+│   ├── spectral-dissector-xizuo.m4a   《习作》全曲录音（3:00，AAC 195 kbps，3.9 MB；spectral 页末）
 │   ├── riverrun/               riverrun 12 条音轨（1.m4a ~ 12.m4a）
 │   └── the-induction-mixer/    网页混音器 19 条 Sample（7 录音 + 12 打击乐）
 │
@@ -961,6 +989,7 @@ defer 脚本要等全部脚本下载完、文档解析结束后才执行，那�
     │
     ├── index-i18n.js          App.INDEX_I18N 首页 i18n 数据
     ├── index.js               首页逻辑
+    ├── card-sound-entry.js    作品页进入声（读 sessionStorage 标记、解码播放、播完 close）
     │
     ├── works-i18n.js          App.WORKS_I18N 作品列表页 i18n 数据
     ├── works.js               作品列表页逻辑

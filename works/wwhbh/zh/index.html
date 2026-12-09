@@ -21,7 +21,7 @@
    同一份字体白下一遍（实测中文作品页 809.5KB → 补齐后 541.8KB）。
    版本号**不再在这里硬编码**，由 mainFontHref() 从 base.css 现读 —— 见那个函数的注释。 */
 (function(){try{var fired=false;
-function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=38c5884d';document.head.appendChild(f);}
+function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=6a652685';document.head.appendChild(f);}
 if(document.documentElement.dataset.lang==='zh'){pre();return;}
 document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('#lang-toggle'))pre();},true);
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lang-toggle')pre();},true);
@@ -51,7 +51,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=54">
+<link rel="stylesheet" href="css/base.css?v=57">
 <link rel="stylesheet" href="css/nav.css?v=4">
 <link rel="stylesheet" href="css/project.css?v=25">
 <!-- 中日韩字体只在中文界面才需要（英文全站走 PlainZero / DejaVu Sans Mono，
@@ -74,6 +74,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <script defer src="js/ink-wwhbh.js?v=4"></script>
 <script defer src="js/audio-wwhbh.js?v=4"></script>
 <script defer src="js/project.js?v=22"></script>
+<script defer src="js/card-sound-entry.js?v=2"></script>
 </head>
 <body>
 
@@ -111,7 +112,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 
 <br><br>
 
-你此刻制造的每一个声音，90秒之后会从扬声器里回来一次。回来之后它会再进入麦克风，再等90秒，再回来一次，每一次都比上一次轻18分贝。它会一直这样循环下去，直到轻到听不见为止——而每一次循环，都在把上一次的痕迹擦掉一点。
+你此刻制造的每一个声音，90 秒之后会从扬声器里回来一次。再等 90 秒，再回来一次，每一次都比上一次轻 18 分贝。它会一直这样循环下去，直到轻到听不见为止——而每一次循环，都在把上一次的痕迹擦掉一点。
 
 <br><br>
 
@@ -129,7 +130,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 
 <span class="work-sec">作品简介</span>
 
-这是一件关于时间与易失性的回授作品：麦克风听到的声音，90 秒之后从扬声器回来，再被麦克风听到，如此循环，每一轮比上一轮轻 18 分贝，直到轻到听不见。它没有固定的形态——网页版让它在浏览器里发生，现场版是一次演出。作品的核心不是旋律，是你在这里待的那段时间。
+这是一件关于时间与易失性的回授作品：麦克风听到的声音，90 秒之后从扬声器回来，如此循环，每一轮比上一轮轻 18 分贝，直到轻到听不见。它没有固定的形态——网页版的回授在数字延时里完成，现场版的回授由真实扬声器与麦克风完成。作品的核心不是旋律，是你在这里待的那段时间。
 
 <br><br>
 
@@ -164,15 +165,15 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 
 <span class="work-sec">技术介绍</span>
 
-网页版的延时与反馈全部由 Web Audio 的原生节点完成，音频路径里没有一行 JS：麦克风采集的声音进入 90 秒的延时，输出到扬声器，扬声器再在物理世界里回授给麦克风，每一轮衰减 18 分贝。
+网页版基于Web Audio：麦克风采集的声音进入 90 秒，-18dB反馈的数字延时，输出到扬声器。
 
 <br><br>
 
-页面背后那层墨是“90 秒延时正在填满”的可视化，不是装饰：声音没在流动时它不会长。麦克风权限被拒、页面不在安全上下文、或者音频被浏览器挂起时，屏幕上不会出现任何墨——这是有意的，不是缺陷。
+页面背景是这一过程的可视化。
 
 <br><br>
 
-现场版的器材很少：一只麦克风（最好是全指向的）、一个足够长的数字延时（100% 干湿比、延时时间可变、无反馈）、一只全频监听音箱，以及一只限制器（放在麦克风与延时之间，防止无限正反馈伤到听众和设备）。延时与总周期由场地决定，原计划 1 小时 30 分——那是我们学校一节课的长度。
+预想中的现场版的器材很少：一只麦克风（最好是全指向的）、一个足够长的数字延时（100% 干湿比、延时时间可变、无反馈）、一只全频监听音箱，以及一只限制器（放在麦克风与延时之间，防止无限正反馈伤到听众和设备）。延时时长由场地决定，原计划 1 小时 30 分——那是我们学校一节课的长度。现场版的反馈被设计为以物理方式完成，即由真实扬声器与麦克风进行反馈。
 
 <br><br>
 

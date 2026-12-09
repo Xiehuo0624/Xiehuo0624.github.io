@@ -15,6 +15,42 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
    * ======================================================== */
   const entries = [
     {
+      date: '2026-12-09',
+      title: {
+        zh: '首页撤掉翻页音效，改为进入作品页时播该作品的声音',
+        en: 'Homepage flips go silent; entering a work plays its entry sound'
+      },
+      brief: {
+        zh: '首页翻页与置顶不再响；点进作品页后播该作品 2.5–7.2s 的进入声（Spectral 7.2s）。',
+        en: 'Flip and click-to-top sounds are gone; entering a work plays its 2.5–7.2s entry sound (Spectral 7.2s).'
+      },
+      media: ''
+    },
+    {
+      date: '2026-12-09',
+      title: {
+        zh: 'SPECTRAL DISSECTOR 技术介绍补信号链图：内联 SVG，深浅色自动反色',
+        en: 'Spectral Dissector: a signal-chain diagram in How it works, drawn as inline SVG'
+      },
+      brief: {
+        zh: '技术介绍补信号链图：一次 STFT、三条判据、互补掩码与重建；内联 SVG，深浅色自动反色。',
+        en: 'A signal-chain diagram now opens How it works: one STFT, three criteria, complementary masks, reconstruction; inline SVG, inverting with dark mode.'
+      },
+      media: ''
+    },
+    {
+      date: '2026-12-09',
+      title: {
+        zh: 'SPECTRAL DISSECTOR 页末补《习作》全曲录音，初版编制改为 Harmonic Filterbank 与回授',
+        en: 'Spectral Dissector: the Study recording at the end, and the first version’s instrumentation corrected'
+      },
+      brief: {
+        zh: '页末补《习作》全曲录音（3:00），初版在那件作品里的编制改为 Harmonic Filterbank 与回授。',
+        en: 'The page now ends with the full 3:00 recording of Study; the first version’s instrumentation reads Harmonic Filterbank and feedback.'
+      },
+      media: ''
+    },
+    {
       date: '2026-12-08',
       title: {
         zh: '关于页毕业时间改为 2027 年 7 月，站版 CV 同步换新',

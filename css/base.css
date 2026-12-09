@@ -85,12 +85,12 @@
    仍需手改，一致性由 scripts/verify/verify.mjs 第十二节逐字比对兜住。 */
 @font-face{
   font-family:'Source Han Sans SC';
-  src:url('fonts/SourceHanSansSC-Regular.woff2?v=38c5884d') format('woff2');
+  src:url('fonts/SourceHanSansSC-Regular.woff2?v=6a652685') format('woff2');
   font-weight:400;font-style:normal;font-display:swap
 }
 @font-face{
   font-family:'Source Han Sans SC';
-  src:url('fonts/SourceHanSansSC-Bold.woff2?v=38c5884d') format('woff2');
+  src:url('fonts/SourceHanSansSC-Bold.woff2?v=6a652685') format('woff2');
   font-weight:700;font-style:normal;font-display:swap
 }
 
@@ -154,18 +154,18 @@
    整份思源（295KB）就太贵了 —— 它们一共十几个，单独切一份只有几 KB，字形完全一致。
    src 先列 local()：装了思源黑体／Noto Sans CJK 的机器（Adobe、多数 Linux、Android）
    0 字节用本机同款字体，其余机器才下载这份子集。
-   覆盖 49 个字符：「」〔〕东中任作全凯击南品唱回声大师开弘房文时曹段泻浣浩火熊片王硬磊立糖美翁老腿虾西言轩返部钢铁闫
+   覆盖 97 个字符：、。《》「」〔〕一不与东两中习任份作信全内凯击动南反另只号各同周品唱嘉回图声处大字存尔师开弘房改文时曹有条步段泻浅浣浩深火点熊片王用硬磊立站糖线美翁老联腿自色英虾西言轩返部钢铁链闫随页（），：；
    unicode-range 由脚本按实际字符算出：页面里没有这些字时，连这份子集都不会被请求。 */
 @font-face{
   font-family:'SiteCJK';
   src:local('Source Han Sans SC'),local('Source Han Sans CN'),local('Noto Sans CJK SC'),local('Noto Sans SC'),local('思源黑体'),url('fonts/SiteCJK-Regular.woff2') format('woff2');
-  unicode-range:U+300C,U+300D,U+3014,U+3015,U+4E1C,U+4E2D,U+4EFB,U+4F5C,U+5168,U+51EF,U+51FB,U+5357,U+54C1,U+5531,U+56DE,U+58F0,U+5927,U+5E08,U+5F00,U+5F18,U+623F,U+6587,U+65F6,U+66F9,U+6BB5,U+6CFB,U+6D63,U+6D69,U+706B,U+718A,U+7247,U+738B,U+786C,U+78CA,U+7ACB,U+7CD6,U+7F8E,U+7FC1,U+8001,U+817F,U+867E,U+897F,U+8A00,U+8F69,U+8FD4,U+90E8,U+94A2,U+94C1,U+95EB;
+  unicode-range:U+3001,U+3002,U+300A,U+300B,U+300C,U+300D,U+3014,U+3015,U+4E00,U+4E0D,U+4E0E,U+4E1C,U+4E24,U+4E2D,U+4E60,U+4EFB,U+4EFD,U+4F5C,U+4FE1,U+5168,U+5185,U+51EF,U+51FB,U+52A8,U+5357,U+53CD,U+53E6,U+53EA,U+53F7,U+5404,U+540C,U+5468,U+54C1,U+5531,U+5609,U+56DE,U+56FE,U+58F0,U+5904,U+5927,U+5B57,U+5B58,U+5C14,U+5E08,U+5F00,U+5F18,U+623F,U+6539,U+6587,U+65F6,U+66F9,U+6709,U+6761,U+6B65,U+6BB5,U+6CFB,U+6D45,U+6D63,U+6D69,U+6DF1,U+706B,U+70B9,U+718A,U+7247,U+738B,U+7528,U+786C,U+78CA,U+7ACB,U+7AD9,U+7CD6,U+7EBF,U+7F8E,U+7FC1,U+8001,U+8054,U+817F,U+81EA,U+8272,U+82F1,U+867E,U+897F,U+8A00,U+8F69,U+8FD4,U+90E8,U+94A2,U+94C1,U+94FE,U+95EB,U+968F,U+9875,U+FF08,U+FF09,U+FF0C,U+FF1A,U+FF1B;
   font-weight:400;font-style:normal;font-display:swap
 }
 @font-face{
   font-family:'SiteCJK';
   src:local('Source Han Sans SC'),local('Source Han Sans CN'),local('Noto Sans CJK SC'),local('Noto Sans SC'),local('思源黑体'),url('fonts/SiteCJK-Bold.woff2') format('woff2');
-  unicode-range:U+300C,U+300D,U+3014,U+3015,U+4E1C,U+4E2D,U+4EFB,U+4F5C,U+5168,U+51EF,U+51FB,U+5357,U+54C1,U+5531,U+56DE,U+58F0,U+5927,U+5E08,U+5F00,U+5F18,U+623F,U+6587,U+65F6,U+66F9,U+6BB5,U+6CFB,U+6D63,U+6D69,U+706B,U+718A,U+7247,U+738B,U+786C,U+78CA,U+7ACB,U+7CD6,U+7F8E,U+7FC1,U+8001,U+817F,U+867E,U+897F,U+8A00,U+8F69,U+8FD4,U+90E8,U+94A2,U+94C1,U+95EB;
+  unicode-range:U+3001,U+3002,U+300A,U+300B,U+300C,U+300D,U+3014,U+3015,U+4E00,U+4E0D,U+4E0E,U+4E1C,U+4E24,U+4E2D,U+4E60,U+4EFB,U+4EFD,U+4F5C,U+4FE1,U+5168,U+5185,U+51EF,U+51FB,U+52A8,U+5357,U+53CD,U+53E6,U+53EA,U+53F7,U+5404,U+540C,U+5468,U+54C1,U+5531,U+5609,U+56DE,U+56FE,U+58F0,U+5904,U+5927,U+5B57,U+5B58,U+5C14,U+5E08,U+5F00,U+5F18,U+623F,U+6539,U+6587,U+65F6,U+66F9,U+6709,U+6761,U+6B65,U+6BB5,U+6CFB,U+6D45,U+6D63,U+6D69,U+6DF1,U+706B,U+70B9,U+718A,U+7247,U+738B,U+7528,U+786C,U+78CA,U+7ACB,U+7AD9,U+7CD6,U+7EBF,U+7F8E,U+7FC1,U+8001,U+8054,U+817F,U+81EA,U+8272,U+82F1,U+867E,U+897F,U+8A00,U+8F69,U+8FD4,U+90E8,U+94A2,U+94C1,U+94FE,U+95EB,U+968F,U+9875,U+FF08,U+FF09,U+FF0C,U+FF1A,U+FF1B;
   font-weight:700;font-style:normal;font-display:swap
 }
 /* gen:site-cjk:end */

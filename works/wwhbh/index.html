@@ -21,7 +21,7 @@
    同一份字体白下一遍（实测中文作品页 809.5KB → 补齐后 541.8KB）。
    版本号**不再在这里硬编码**，由 mainFontHref() 从 base.css 现读 —— 见那个函数的注释。 */
 (function(){try{var fired=false;
-function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=38c5884d';document.head.appendChild(f);}
+function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=6a652685';document.head.appendChild(f);}
 if(document.documentElement.dataset.lang==='zh'){pre();return;}
 document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('#lang-toggle'))pre();},true);
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lang-toggle')pre();},true);
@@ -51,7 +51,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=54">
+<link rel="stylesheet" href="css/base.css?v=57">
 <link rel="stylesheet" href="css/nav.css?v=4">
 <link rel="stylesheet" href="css/project.css?v=25">
 <!-- 中日韩字体只在中文界面才需要（英文全站走 PlainZero / DejaVu Sans Mono，
@@ -74,6 +74,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <script defer src="js/ink-wwhbh.js?v=4"></script>
 <script defer src="js/audio-wwhbh.js?v=4"></script>
 <script defer src="js/project.js?v=22"></script>
+<script defer src="js/card-sound-entry.js?v=2"></script>
 </head>
 <body>
 
@@ -111,7 +112,7 @@ This page is already playing, using your microphone and your loudspeaker. You do
 
 <br><br>
 
-Every sound you make comes back out of the speaker 90 seconds later. When it comes back it enters the microphone again, waits another 90 seconds, and returns once more — each time 18 decibels quieter than the last. It will keep circulating until it is too quiet to hear, and every round erases a little more of the round before it.
+Every sound you make comes back out of the speaker 90 seconds later. Then it waits another 90 seconds and comes back once more — each time 18 decibels quieter than the last. It will keep going like this until it is too quiet to hear, and every round erases a little more of the trace left by the round before it.
 
 <br><br>
 
@@ -133,7 +134,7 @@ If you say something now, in 90 seconds you will hear your own voice from before
 
 <span class="work-sec">Overview</span>
 
-A feedback piece about time and volatility: whatever the microphone hears comes back out of the loudspeaker 90 seconds later, enters the microphone again, and so on, each round 18 decibels quieter than the last, until it is too quiet to hear. It has no fixed form — the web version happens in the browser, the live version was one performance. What matters is not melody but the time you spend with it.
+A feedback piece about time and volatility: whatever the microphone hears comes back out of the loudspeaker 90 seconds later, and so on, each round 18 decibels quieter than the last, until it is too quiet to hear. It has no fixed form — in the web version the feedback happens inside the digital delay; in the live version it happens between a real loudspeaker and microphone. What matters is not melody but the time you spend with it.
 
 <br><br>
 
@@ -168,15 +169,15 @@ The thought that photography is a reality more real than reality itself — and 
 
 <span class="work-sec">How it works</span>
 
-In the web version the delay and the feedback are built entirely from native Web Audio nodes; there is no JavaScript in the audio path. Sound from the microphone goes into a 90-second delay, out through the loudspeaker, and back into the microphone through the physical room, 18 decibels quieter each round.
+The web version is built on Web Audio: the sound captured by the microphone goes into a 90-second digital delay with -18dB feedback, and out to the loudspeaker.
 
 <br><br>
 
-The grey ink behind the page is a visualisation of that delay filling up, not decoration: it does not grow when no sound is flowing. If microphone permission is refused, if the page is not in a secure context, or if the browser suspends the audio, no ink appears at all — that is deliberate, not a defect.
+The background of the page is a visualisation of this process.
 
 <br><br>
 
-The live version needs very little: one microphone (omnidirectional if possible), a long enough digital delay (100% wet, variable delay time, no feedback), a full-range monitor, and a limiter between microphone and delay to keep the loop from running away and damaging either the audience's hearing or the equipment. Delay time and total period are decided by the room; the plan was 1 hour 30 minutes — the length of one class at my school.
+The live version as originally planned needs very little: one microphone (preferably omnidirectional), a sufficiently long digital delay (100% wet, variable delay time, no feedback), a full-range monitor, and a limiter (placed between the microphone and the delay to keep the infinite positive feedback from damaging the audience's hearing and the equipment). The delay time is decided by the venue; the original plan was 1 hour 30 minutes — the length of one class at our school. In the live version the feedback is meant to happen physically: it is produced by a real loudspeaker and microphone.
 
 <br><br>
 

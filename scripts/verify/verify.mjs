@@ -76,6 +76,8 @@ const chrome = spawn(CHROME, [
      遍历全站会在屏幕上弹一次 macOS 麦克风授权框。--deny-permission-prompts 让
      Chrome 直接拒绝，页面落进它自己的「麦克风权限被拒绝」分支（探针对此无断言）。 */
   '--deny-permission-prompts',
+  /* 第二十节会真的起播卡片音效（作者 2026-12-09 加的功能）；跑探针时不该让机器出声。 */
+  '--mute-audio',
   `--user-data-dir=${join(ROOT_TMP, 'profile')}`,
   '--no-first-run', '--no-default-browser-check', '--disable-gpu',
   '--hide-scrollbars', '--window-size=1280,900', 'about:blank'
@@ -242,7 +244,9 @@ const P = [
      不是画廊图），故 n = 1 指的是播放器个数。 */
   { id: 'riverrun',           layout: 'mixer',   zh: 'riverrun',           en: 'riverrun',           media: 'video', n: 1 },
   { id: 'edgedgedge',         layout: 'edge',    zh: 'EDGEDGEDGE',         en: 'EDGEDGEDGE',         media: 'iframe+live', n: 6 },
-  { id: 'spectral-dissector', layout: 'ecce',    zh: 'SPECTRAL DISSECTOR', en: 'SPECTRAL DISSECTOR', media: 'img', n: 1 },
+  /* 2026-12-09：spectral 页末补了《习作》全曲录音。它是正文里的 <audio class="work-audio">，
+     不是 ecce 顶部的 .ecce-audio，故媒体类型从 img 改为 img+audio；位置另有专门断言。 */
+  { id: 'spectral-dissector', layout: 'ecce',    zh: 'SPECTRAL DISSECTOR', en: 'SPECTRAL DISSECTOR', media: 'img+audio', n: 1 },
   { id: 'ecce-homo',          layout: 'ecce',    zh: '瞧！这个人',          en: 'ECCE HOMO',          media: 'img+audio+live', n: 8 },
   { id: 'wwhbh',              layout: 'wwhbh',   zh: '我们将会曾经在这里',   en: 'WE WILL HAVE BEEN HERE', media: 'live', n: 6 }
 ];
@@ -321,6 +325,18 @@ for (const p of P) {
     /* mixer 布局的演奏录像（riverrun）：生成器烤进 HTML 的 <video>，preload="none" 不拉 mp4；
        封面 poster 会随元素一起请求，所以上面「无 4xx/失败请求」那条同时也在守它能不能 200。 */
     if (p.media === 'video') check(`${tag} 演奏录像播放器`, [info.videos, info.iframes], [p.n, 0]);
+
+    /* spectral 的录音在正文末尾（data html 里的 <audio class="work-audio">），不是 ecce
+       顶部的 .ecce-audio —— 两者都计入 audios，所以再单独断言它确实在 #ecce-desc 里、
+       且页面没有顶部播放器（2026-12-09 作者定「加在最后」）。 */
+    if (p.id === 'spectral-dissector') {
+      check(`${tag} 录音在正文里、顶部没有第二个播放器`,
+        await v.evaluate(`(function(){
+          var d = document.getElementById('ecce-desc');
+          return [!!(d && d.querySelector('audio.work-audio')),
+                  document.querySelectorAll('.ecce-audio').length];
+        })()`), [true, 0]);
+    }
 
     if (p.id === 'riverrun') check(`${tag} 相关作品链接`, info.related, [`works/the-induction-mixer/${dir}`]);
     if (p.id === 'the-induction-mixer') check(`${tag} 相关作品链接`, info.related, [`works/riverrun/${dir}`]);
@@ -602,7 +618,8 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
     return {
       cards: cards.length,
       children: document.getElementById('stack').children.length,
-      labels: document.querySelectorAll('#stack .card > .card-label').length,
+      inners: document.querySelectorAll('#stack .card > .card-inner').length,
+      labels: document.querySelectorAll('#stack .card .card-label').length,
       outerLabels: document.querySelectorAll('#stack > .card-label').length,
       keys: cards.map(c => {
         const t = c.querySelector('.card-label-title'), f = c.querySelector('.card-label-facts');
@@ -610,6 +627,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
       }).sort()
     };
   })()`);
+  check('8 张卡片各带视觉层 .card-inner（命中盒与抬升层分开）', info.inners, 8);
   check('8 张卡片各带一层展签', info.labels, 8);
   check('#stack 仍只有 8 个子元素（展签不能进洗牌与翻牌用的 children）', info.children, info.cards);
   check('展签没有被放到 #stack 之下（会多出第 9 个「卡片」）', info.outerLabels, 0);
@@ -637,16 +655,21 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
   await sleep(450);
   const shown = await v.evaluate(`(() => {
     const t = document.querySelector('#stack .card:last-child');
-    const on = [...document.querySelectorAll('#stack .card > .card-label')].filter(l => +getComputedStyle(l).opacity > 0.5);
+    /* 间距看**视觉层** .card-inner：悬停时上抬的是它，.card 作为命中盒留在原位 */
+    const vis = t.querySelector('.card-inner');
+    const on = [...document.querySelectorAll('#stack .card .card-label')].filter(l => +getComputedStyle(l).opacity > 0.5);
     return { n: on.length, mine: on.length === 1 && on[0].closest('.card') === t,
              title: on[0] ? on[0].querySelector('.card-label-title').textContent : null,
              cardText: t.querySelector('.card-fallback').textContent.trim(),
-             gap: on[0] ? Math.round(on[0].getBoundingClientRect().top - t.getBoundingClientRect().bottom) : null };
+             gap: on[0] ? Math.round(on[0].getBoundingClientRect().top - vis.getBoundingClientRect().bottom) : null };
   })()`);
   check('悬停顶层：只有它的展签可见', shown.n, 1);
   checkTrue('可见的展签属于顶层卡片', shown.mine);
   check('展签首行与卡片自己的文字一致', shown.title, shown.cardText);
   check('展签与卡片外缘间距 8px（top:calc(100% + 11px) 里含 3px 边框）', shown.gap, 8);
+  check('悬停顶层：视觉层上抬 6px（translate 独立于 transform，不与 FLIP 抢）',
+    await v.evaluate(`getComputedStyle(document.querySelector('#stack .card:last-child .card-inner')).translate`),
+    '0px -6px');
 
   /* 窄条：第二张卡右缘那道约 15.7px 的竖条 —— 展签最有用的场景（只看得见一条图片边） */
   const sliver = await v.evaluate(`(() => {
@@ -656,7 +679,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
   })()`);
   await v.hoverAt(sliver.x, sliver.y, 500);
   const onSliver = await v.evaluate(`(() => {
-    const on = [...document.querySelectorAll('#stack .card > .card-label')].filter(l => +getComputedStyle(l).opacity > 0.5);
+    const on = [...document.querySelectorAll('#stack .card .card-label')].filter(l => +getComputedStyle(l).opacity > 0.5);
     return { n: on.length, id: on.length === 1 ? on[0].closest('.card').dataset.project : null };
   })()`);
   checkTrue('（那条窄条确实不属于顶层卡片，这条断言才有意义）', sliver.id !== sliver.top);
@@ -1478,7 +1501,7 @@ console.log('=== 十四、深色模式：计算值断言（Emulation.setEmulated
   const PAGES = [
     /* 首页那处次要文字原先传 null；2026-10-09 起展签的事实行就是首页唯一的 --muted 文字，
        于是顺手把它纳入：展签在深色下也必须仍是 #888（--muted 不随配色反义）。 */
-    ['/',                 '首页',        '.card',            'borderTopColor',    '.card-label-facts'],
+    ['/',                 '首页',        '.card-inner',      'borderTopColor',    '.card-label-facts'],
     ['/works/',           '作品列表',     '.works-page h1',   'borderBottomColor', '.works-brief'],
     ['/about/',           '简介',        '.bio h1',          'borderBottomColor', null],
     ['/changelog/',       '进程日志',     '.changelog-title', 'borderBottomColor', '.date'],
@@ -1877,6 +1900,68 @@ console.log('=== 十九、首访幕布：无 JS 不出现、首次出现、关�
   }))()`);
   check('中文页：身份文案是中文', zhState.line, '声音艺术、乐器设计与交互作品');
   check('中文页：使用说明是中文', zhState.use, '点开卡片阅读作品详情，拖动以选择卡片');
+}
+
+/* ---------- 二十、进入作品页的声音（2026-12-09 定） ----------
+   首页完全无声：翻页、滚轮、方向键、点下层卡片置顶都不响。
+   只有点顶层卡片进作品页时，首页把 id 写进 sessionStorage，作品页加载后播该作品的
+   进入声（Spectral Dissector 7.2s，其余 2.5s）；直接打开作品页不响。
+   断言三组：① 首页没有音效脚本、开关或音频请求；② 点顶层卡片后作品页加载并起播；
+             ③ 直开作品页不播、也不请求音频。 */
+console.log('=== 二十、进入作品页的声音：首页无声、顶卡传 id、作品页起播 ===');
+{
+  /* ① 首页：不再有卡片音效脚本 / 开关 / 音频请求 */
+  {
+    const v = await visit('/', { waitMs: 1600 });
+    const info = await v.evaluate(`(() => ({
+      script: [...document.scripts].some(s => /card-sound/.test(s.src || '')),
+      toggle: !!document.getElementById('sound-toggle'),
+      liftInner: document.querySelectorAll('#stack .card .card-inner').length,
+      api: typeof (window.App && App.CardSound)
+    }))()`);
+    check('首页不再加载卡片音效脚本', info.script, false);
+    check('首页没有 [♪] 开关', info.toggle, false);
+    check('首页 8 张卡片都还在（含 card-inner 抬升层）', info.liftInner, 8);
+    check('首页没有 App.CardSound', info.api, 'undefined');
+    check('首页没有 /audio/cards/ 请求', v.net.all.filter(x => /\/audio\/cards\//.test(x)), []);
+    await v.close();
+  }
+
+  /* ② 点顶层卡片 → sessionStorage 交接 → 作品页起播 */
+  {
+    const v = await visit('/', { waitMs: 1600 });
+    const top = await v.evaluate(`(() => {
+      const c = document.querySelector('#stack .card:last-child');
+      const r = c.getBoundingClientRect();
+      return { id: c.dataset.project, x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
+    })()`);
+    await v.clickAt(top.x, top.y);
+    await sleep(1900);
+    const out = await v.evaluate(`(() => ({
+      path: location.pathname,
+      dbg: window.__entryDebug || null,
+      api: (window.App && App.CardSoundEntry && App.CardSoundEntry._debug) || null,
+      script: [...document.scripts].some(s => /card-sound-entry\.js/.test(s.src || '')),
+      toggle: !!document.getElementById('sound-toggle')
+    }))()`);
+    checkTrue('点顶层卡片后进入作品页', /^\/works\/[-a-z0-9]+\//.test(out.path));
+    check('作品页加载了 card-sound-entry.js', out.script, true);
+    check('作品页没有 [♪] 开关', out.toggle, false);
+    checkTrue('进入声已起播（__entryDebug 有 id）', !!(out.dbg && out.dbg.id));
+    check('进入声 id 与顶层卡片一致', out.dbg && out.dbg.id, top.id);
+    checkTrue('进入声时长 > 2s', !!(out.dbg && out.dbg.dur > 2));
+    const reqs = v.net.all.filter(x => /\/audio\/cards\/[a-z0-9-]+\.mp3\?v=2$/.test(x));
+    checkTrue('进入声音频请求是 200', reqs.length > 0 && reqs.every(x => x.startsWith('200 ')));
+    await v.close();
+  }
+
+  /* ③ 直接打开作品页：不播、不请求音频 */
+  {
+    const v = await visit('/works/riverrun/', { waitMs: 1600 });
+    check('直开作品页不创建进入声', await v.evaluate('typeof window.__entryDebug'), 'undefined');
+    check('直开作品页不请求 /audio/cards/', v.net.all.filter(x => /\/audio\/cards\//.test(x)), []);
+    await v.close();
+  }
 }
 
 console.log('\n================ 结果 ================');

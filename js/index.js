@@ -110,10 +110,58 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
   window.addEventListener('resize', requestReindex);
   window.addEventListener('orientationchange', requestReindex);
 
+  /* ---- 悬停上抬的暂停（作者 2026-12-09 定）----
+     桌面端悬停上抬 6px 写在 css/index.css；这里只负责「按下与置顶动画期间先不生效」：
+     指针一按下就挂 .is-lift-paused，视觉层先收回 6px；松手后等 click 决定要不要开始置顶，
+     动画结束且指针仍停在卡片上时，CSS 的 :hover 会再抬起来。
+     为什么延到下一拍：click 与 pointerup 是同一轮里先后到达的。若 pointerup 立刻放开，
+     点下层卡片会在 FLIP 真正启动前闪一下「抬起又放下」（60ms 的过渡）。
+     不把抬升写进 style.transform：卡片行内的 transform 归扇形排布与 FLIP 所有，
+     视觉层 .card-inner 与命中盒 .card 是分开的两个元素（见 css/index.css）。 */
+  let liftHeld = false;
+  /* 置顶落定后，指针通常落在新顶层卡片之外（点的是露出的右边条／下边条，卡片却移到了左上）。
+     此时若立刻恢复 hover，抬起来的会是旁边那张 —— 实测会出现「刚点的那张平着、后面那张翘起来」。
+     所以落定后先保持平放，等下一次鼠标移动再恢复；若指针恰好还在新顶层卡片上则立即恢复。 */
+  let liftSettling = false;
+  let lastPointerX = null;
+  let lastPointerY = null;
+  function syncLiftPause(){
+    stack.classList.toggle('is-lift-paused', liftHeld || liftSettling || isAnimating);
+  }
+
+  stack.addEventListener('pointerdown', e => {
+    if(e.button !== 0) return;              // 右键不触发置顶，不必收起
+    liftHeld = true;
+    liftSettling = false;
+    syncLiftPause();
+  });
+
+  document.addEventListener('pointermove', e => {
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    if(!liftSettling) return;
+    liftSettling = false;
+    syncLiftPause();
+  });
+
+  function releaseLiftHold(){
+    liftHeld = false;
+    /* click 在本轮事件里晚于 pointerup；延后一拍，让 click 先把 isAnimating 立起来 */
+    setTimeout(syncLiftPause, 0);
+  }
+  document.addEventListener('pointerup', releaseLiftHold);
+  document.addEventListener('pointercancel', releaseLiftHold);
+  window.addEventListener('blur', () => { liftHeld = false; liftSettling = false; syncLiftPause(); });
+
+  /* ---- 进入作品页的声音（作者 2026-12-09 定）----
+     首页自身不响：翻页、滚轮、方向键、点下层卡片置顶、悬停都不出声。
+     只有点顶层卡片进作品页时，把作品 id 交给作品页；作品页加载后播该作品的进入声。 */
+
   /* ---- next / prev ---- */
   function nextCard(){
     if(isAnimating) return;
     if(stack.children.length <= 1) return;
+    /* 下一张 = 此刻倒数第二张：动画把它顶上来的就是它 */
     isAnimating = true;
 
     const top = stack.lastElementChild;
@@ -129,6 +177,7 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
       setTimeout(() => {
         children.forEach(c => c.style.transition = 'none');
         isAnimating = false;
+        syncLiftPause();
         if (reindexPending) { reindexPending = false; reindex(); }
       }, ANIM_MS);
     }, ANIM_MS);
@@ -137,6 +186,7 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
   function prevCard(){
     if(isAnimating) return;
     if(stack.children.length <= 1) return;
+    /* 上一张 = 此刻最底下那张：它会被 append 到末尾成为顶层 */
     isAnimating = true;
 
     const bottom = stack.firstElementChild;
@@ -150,6 +200,7 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
     setTimeout(() => {
       children.forEach(c => c.style.transition = 'none');
       isAnimating = false;
+      syncLiftPause();
       if (reindexPending) { reindexPending = false; reindex(); }
     }, ANIM_MS);
   }
@@ -278,6 +329,7 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
   function bringToTop(card){
     if(isAnimating || card === stack.lastElementChild) return;
     isAnimating = true;
+    syncLiftPause();
 
     const old = card.style.transform;                 /* 它此刻的扇形偏移 */
     [...stack.children].forEach(c => {
@@ -298,6 +350,13 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
     setTimeout(() => {
       [...stack.children].forEach(c => c.style.transition = 'none');
       isAnimating = false;
+      /* 用指针坐标对**命中盒**判断，不用 :hover：DOM 重排后 hover 链会滞后一拍，
+         刚落定时它还可能挂在那张已经移走的卡片上（实测）。 */
+      const t = stack.lastElementChild.getBoundingClientRect();
+      liftSettling = !(lastPointerX !== null &&
+        lastPointerX >= t.left && lastPointerX <= t.right &&
+        lastPointerY >= t.top  && lastPointerY <= t.bottom);
+      syncLiftPause();
       /* 动画期间跨过 768px 断点或屏幕旋转时补跑一次（与 nextCard 同一套） */
       if (reindexPending) { reindexPending = false; reindex(); }
     }, ANIM_MS + STAGGER_MS);
@@ -341,6 +400,10 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
         : (typeof App.langHref === 'function')
           ? App.langHref(card.dataset.href)
           : card.dataset.href;
+      /* 交给作品页：作品页加载后读这个标记，播放该作品的进入声。 */
+      if (id) {
+        try { sessionStorage.setItem('cardEntrySound', JSON.stringify({ id, ts: Date.now() })); } catch(err){}
+      }
       if (href) window.location.href = href;
     } else if (lastPointerType !== 'touch') {
       bringToTop(card);                        /* 触摸点击不置顶（作者 2026-10-09 定） */

@@ -22,13 +22,35 @@ body{
 }
 .card{
   position:absolute;width:100%;height:100%;
-  border:3px solid var(--rule);background:var(--bg);
   cursor:pointer;
+  /* 命中盒（.card）与视觉层（.card-inner）分开（2026-12-09）：
+     悬停上抬只动 .card-inner，.card 留在原位。若直接抬 .card，鼠标停在卡片底边时
+     盒子会移出指针下方，hover 丢到后面那张卡上（实测：底边停住不动没事，挪 1px 就串卡）。 */
+  overflow:visible;
+  user-select:none;
+}
+.card-inner{
+  position:absolute;inset:0;
+  border:3px solid var(--rule);background:var(--bg);
   /* overflow 由 hidden 改为 visible（2026-10-09）：卡片下方那层悬停展签要露出来。
      card-image 是 object-fit:cover + inset:0，自己裁在自己的盒子里，不受影响
      （2026-08-13「卡片标题」那版改过同一处，见 docs/首页卡片标题方案.md）。 */
   overflow:visible;
-  user-select:none;
+}
+
+/* ===== 悬停上抬（2026-12-09 定）=====
+   桌面端鼠标停在哪张卡片上，那张的视觉层就上抬 6px、60ms 落定；展签跟着一起抬。
+   门限与展签完全一致：精细指针 + 非手机宽度 + 当前不是手指输入。
+   「按住」与「置顶动画」期间不生效：js/index.js 在 .stack-wrap 上挂 .is-lift-paused，
+   先把 6px 收回去，等动画结束、指针还停在卡片上时再抬起来 —— 于是拖动和 FLIP 期间
+   卡片始终是平的，不会与位移抢戏。
+   置顶落定后若指针已不在新顶层卡片上（点露出的边条时必然如此），会保持平放，
+   等下一次鼠标移动再恢复；否则抬起来的会是旁边那张（实测）。 */
+@media (any-pointer: fine) and (min-width: 769px){
+  .card-inner{transition:translate 60ms ease-out}
+  .card:hover .card-inner{translate:0 -6px}
+  html.touch-input .card:hover .card-inner{translate:none}
+  .stack-wrap.is-lift-paused .card:hover .card-inner{translate:none}
 }
 
 /* 鼠标拖拽已被识别（位移超过 arm 阈值，见 js/index.js）：光标转抓取态。
@@ -115,13 +137,15 @@ html.touch-input .card-label{display:none}
     transform:translate(calc(-50% - 12px), calc(-50% - 28px));
   }
   .card-fallback{font-size:16px;letter-spacing:1px}
-  .card{border-width:2px}
+  .card-inner{border-width:2px}
   .card-image--justtype{object-position:50% 65%}
   .card-label{font-size:11px;top:calc(100% + 9px)}   /* 移动端边框 2px，故 +9 = 间距 7 + 2 */
   .card-label-facts{font-size:10px}
 }
 
 @media (prefers-reduced-motion: reduce){
-  .card{transition:none !important}
+  .card-inner{transition:none !important}
   .card-label,.card:hover .card-label{transition:none}
+  /* 静态的 6px 位移也一并去掉：减少动态偏好下不做这种装饰性悬停位移 */
+  .card:hover .card-inner{translate:none}
 }
