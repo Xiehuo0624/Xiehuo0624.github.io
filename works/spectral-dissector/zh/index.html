@@ -94,8 +94,8 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <span class="work-meta-k">分工</span><span class="work-meta-v">算法与架构：我；初版并联 Spectral Gates 的 pfft~：任时弘；新版本的实现与 UI：闫开；VCV Rack 版移植：我</span>
 <span class="work-meta-k">公开记录</span><span class="work-meta-v">本站可下载 M4L 26.11.08 版（GPL-3.0-or-later）；VCV Rack 版发布在 VCV Library（2.9.0，Spectral Dissector 与 Spectral Dissector EXP 两个模块）；暂无外部使用记录</span>
 <span class="work-meta-k">许可</span><span class="work-meta-v">两个版本均以 GPL-3.0-or-later 开源：可自由使用、修改、再分发，再分发或衍生作品须同样开源并提供源码；本次开源发布之前分发的 M4L 旧副本仍按当时的「保留所有权利」条款。详见包内 LICENSE.txt</span>
-<span class="work-meta-k">状态</span><span class="work-meta-v">持续开发</span>
-<span class="work-meta-k">资料</span><span class="work-meta-v">初版界面截图（正文）；界面截图（页首，较早构建）；路由菜单截图（正文）；VCV Rack 版深浅面板截图（正文）；《习作》全曲录音（页末）；使用教程视频（YouTube，制作中）</span>
+<span class="work-meta-k">状态</span><span class="work-meta-v">持续开发（M4L 构建的算法结构落后于 VCV Rack 版 2.9.0；新 .amxd 还没完成）</span>
+<span class="work-meta-k">资料</span><span class="work-meta-v">初版界面截图（正文）；界面截图（页首，较早构建）；路由菜单截图（正文）；VCV Rack 版面板截图（正文，随站点深浅色切换）；《习作》全曲录音（页末）；使用教程视频（YouTube，制作中）</span>
 </span>
 
 <a class="tt-download" href="data/spectral-dissector/Spectral%20Dissector.zip" download>↓ 下载 Spectral Dissector</a>
@@ -249,7 +249,7 @@ Perc Band 与谐波频带之间是一对严格互补的掩码：打击成分走 
 
 <br><br>
 
-移植没有另起一套算法：4096 点 STFT（Hann 窗、4 倍重叠）、逐 bin 的 HPSS、倒谱噪声包络与级联掩码都照旧；八条谐波带、Band 9 噪声、Band 10 打击与 Dry 共用同一条重建链，Perc 依旧从 Bands 1–9 里扣除，逐 bin 相加为 1。默认参数按同一套运行时值对齐；移植后用同一套测试与离线参考模型逐项对拍，默认设置下的输出与原版数值等价（在容差内）。需要说明的是，M4L 现在可下载的 26.11.08 构建与 VCV 2.9.0 已经不完全同步：VCV 版往前走了，而与最新算法对齐的新 .amxd 还在制作中。
+移植没有另起一套算法：4096 点 STFT（Hann 窗、4 倍重叠）、逐 bin 的 HPSS、倒谱噪声包络与级联掩码都照旧；八条谐波带、Band 9 噪声、Band 10 打击与 Dry 共用同一条重建链，Perc 依旧从 Bands 1–9 里扣除，逐 bin 相加为 1。默认参数按同一套运行时值对齐；移植后用同一套测试与离线参考模型逐项对拍，默认设置下的输出与原版数值等价（在容差内）。需要说明的是，M4L 现在可下载的 26.11.08 构建，其算法结构实际上落后于 VCV 2.9.0；与最新算法对齐的新 .amxd 还没完成。
 
 <br><br>
 
@@ -257,9 +257,11 @@ VCV 版加了几样 Max for Live 里没有的模块化接口：8 路 CV 输入�
 
 <br><br>
 
-<img src="img/spectral-dissector-vcv-light.webp" alt="VCV Rack 版 Spectral Dissector 的浅色面板（2.9.0，完整版）" loading="lazy" decoding="async" style="display:block;width:100%;margin:16px 0 6px">
-<img src="img/spectral-dissector-vcv-dark.webp" alt="VCV Rack 版 Spectral Dissector 的深色面板（2.9.0，完整版）" loading="lazy" decoding="async" style="display:block;width:100%;margin:0">
-<span class="work-note">VCV Rack 版有深、浅两套面板，右键模块即可切换（上为浅色，下为深色）。图中是 2.9.0 的完整版，64 HP。</span>
+<picture style="display:block;width:100%;margin:16px 0 6px">
+<source media="(prefers-color-scheme: dark)" srcset="img/spectral-dissector-vcv-dark.webp">
+<img src="img/spectral-dissector-vcv-light.webp" alt="VCV Rack 版 Spectral Dissector 的面板（2.9.0，完整版）" loading="lazy" decoding="async" style="display:block;width:100%">
+</picture>
+<span class="work-note">VCV Rack 版有深、浅两套面板，这里跟随站点配色自动显示对应的那一张（右键模块也可以切换）。图中是 2.9.0 的完整版，64 HP。</span>
 
 <br><br>
 

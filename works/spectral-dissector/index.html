@@ -94,8 +94,8 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <span class="work-meta-k">Roles</span><span class="work-meta-v">Algorithm and architecture: me; the <code>pfft~</code> of the first parallel Spectral Gates: 任时弘; implementation and UI of the new version: 闫开; VCV Rack port: me</span>
 <span class="work-meta-k">Shown</span><span class="work-meta-v">Downloadable from this site (M4L 26.11.08, GPL-3.0-or-later); the VCV Rack version is published in the VCV Library (2.9.0, two modules); no external use so far</span>
 <span class="work-meta-k">License</span><span class="work-meta-v">Both versions are open source under GPL-3.0-or-later: free to use, modify and redistribute; redistributions and derivative works must stay under the GPL with source available. M4L copies distributed before this open-source release remain under their original all-rights-reserved terms. See LICENSE.txt in the package.</span>
-<span class="work-meta-k">Status</span><span class="work-meta-v">In development</span>
-<span class="work-meta-k">Media</span><span class="work-meta-v">Screenshot of the first version (in the text); screenshot of an earlier build (top of page); routing menu screenshot (in the text); light and dark panel screenshots of the VCV Rack version (in the text); complete recording of 《习作》 (end of page); usage tutorial video (YouTube, in progress)</span>
+<span class="work-meta-k">Status</span><span class="work-meta-v">In development (the M4L build's algorithm structure lags behind VCV Rack 2.9.0; a new .amxd is not finished yet)</span>
+<span class="work-meta-k">Media</span><span class="work-meta-v">Screenshot of the first version (in the text); screenshot of an earlier build (top of page); routing menu screenshot (in the text); a panel screenshot of the VCV Rack version that follows the site theme (in the text); complete recording of 《习作》 (end of page); usage tutorial video (YouTube, in progress)</span>
 </span>
 
 <a class="tt-download" href="data/spectral-dissector/Spectral%20Dissector.zip" download>↓ Download Spectral Dissector</a>
@@ -249,7 +249,7 @@ In August 2026 I ported it to VCV Rack 2; version 2.0.0 came out that month. The
 
 <br><br>
 
-The port does not use a second algorithm: the 4096-point STFT (Hann window, 4× overlap), per-bin HPSS, cepstral noise envelope and cascade masks are all unchanged; the eight harmonic bands, Band 9 noise, Band 10 perc and Dry share one reconstruction path, percussive content is still subtracted from Bands 1–9, and the masks still sum to 1 per bin. Defaults follow the same runtime values, and the port was checked against the same tests and an offline reference model — at default settings its output is numerically equivalent to the original, within tolerance. One caveat: the M4L build currently available (26.11.08) is no longer fully in sync with VCV 2.9.0 — the VCV version has moved ahead, and a new .amxd aligned with the latest algorithm is still in progress.
+The port does not use a second algorithm: the 4096-point STFT (Hann window, 4× overlap), per-bin HPSS, cepstral noise envelope and cascade masks are all unchanged; the eight harmonic bands, Band 9 noise, Band 10 perc and Dry share one reconstruction path, percussive content is still subtracted from Bands 1–9, and the masks still sum to 1 per bin. Defaults follow the same runtime values, and the port was checked against the same tests and an offline reference model — at default settings its output is numerically equivalent to the original, within tolerance. One caveat: the M4L build currently available (26.11.08) actually lags behind VCV 2.9.0 in its algorithm structure; a new .amxd aligned with the latest algorithm is not finished yet.
 
 <br><br>
 
@@ -257,9 +257,11 @@ The VCV version adds modular interfaces the Max for Live device does not have: e
 
 <br><br>
 
-<img src="img/spectral-dissector-vcv-light.webp" alt="Light panel of the VCV Rack version of Spectral Dissector (2.9.0, full module)" loading="lazy" decoding="async" style="display:block;width:100%;margin:16px 0 6px">
-<img src="img/spectral-dissector-vcv-dark.webp" alt="Dark panel of the VCV Rack version of Spectral Dissector (2.9.0, full module)" loading="lazy" decoding="async" style="display:block;width:100%;margin:0">
-<span class="work-note">The VCV Rack panel comes in dark and light themes, switched from the module's right-click menu (light above, dark below). Shown here is version 2.9.0, the full 64 HP module.</span>
+<picture style="display:block;width:100%;margin:16px 0 6px">
+<source media="(prefers-color-scheme: dark)" srcset="img/spectral-dissector-vcv-dark.webp">
+<img src="img/spectral-dissector-vcv-light.webp" alt="Panel of the VCV Rack version of Spectral Dissector (2.9.0, full module)" loading="lazy" decoding="async" style="display:block;width:100%">
+</picture>
+<span class="work-note">The VCV Rack panel comes in dark and light themes; this image follows the site's colour scheme and shows the matching one (the module's right-click menu switches it too). Shown here is version 2.9.0, the full 64 HP module.</span>
 
 <br><br>
 

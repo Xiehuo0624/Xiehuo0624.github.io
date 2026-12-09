@@ -17,6 +17,18 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
     {
       date: '2026-12-10',
       title: {
+        zh: 'VCV 版本面板图改为一张、跟随站点深浅色；信息栏注明 M4L 构建落后于 VCV',
+        en: 'One VCV panel image that follows the site theme; the info bar notes the M4L build lags VCV'
+      },
+      brief: {
+        zh: 'VCV 面板图只留一张、随站点深浅色切换；信息栏注明 M4L 26.11.08 算法结构落后于 VCV 版、新 .amxd 未完成。',
+        en: 'One VCV panel image now follows the site theme; the info bar notes the M4L build\'s algorithm structure lags VCV and a new .amxd is unfinished.'
+      },
+      media: ''
+    },
+    {
+      date: '2026-12-10',
+      title: {
         zh: 'SPECTRAL DISSECTOR 换 26.11.08 GPL 下载包，页面补 M4L 开源说明与源码链接',
         en: 'Spectral Dissector: M4L 26.11.08 GPL package, open-source notes and source links'
       },
