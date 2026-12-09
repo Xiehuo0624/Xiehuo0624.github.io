@@ -427,7 +427,7 @@ const sub = ((project.subtitle || project.brief || {})[App.I18n.currentLang]) ||
 
 **包名不带日期**：`data/<作品 id>/<作品名>.zip`，作品名用站上显示的那个（现状：`data/spectral-dissector/Spectral Dissector.zip`）。
 
-- 为什么去掉日期：站内链接与已经发出去的链接要长期稳定；版本信息写在信息栏 `公开记录`（「26.09.12 版」）与包内 `README.txt` 里，**不写进文件名**。
+- 为什么去掉日期：站内链接与已经发出去的链接要长期稳定；版本信息写在信息栏 `公开记录`（「26.11.08 版」）与包内 `README.txt` 里，**不写进文件名**。
 - 包名改了就必须同步 `data/<id>/{zh,en}.html` 里的 `tt-download` 链接，并删掉旧包 —— 否则旧地址会永久留着一份没有条款的副本。
 - 链接文字只写作品名（「↓ 下载 Spectral Dissector」／「↓ Download Spectral Dissector」），不带文件名：版本在上面的信息栏里已经写了。
 
@@ -436,14 +436,14 @@ const sub = ((project.subtitle || project.brief || {})[App.I18n.currentLang]) ||
 | 文件 | 内容 |
 |------|------|
 | `LICENSE.txt` | 中英同文一份。写清允许什么、禁止什么、以及「用本设备创作的作品著作权完全归使用者」这条最容易被误解的边界；末尾给联系邮箱 |
-| `README.txt` | 作品名与包内设备名不一致的说明（如 `Spectral Separator.amxd` 对 `SPECTRAL DISSECTOR`）、保存时的 Max 版本、运行与编辑所需环境、依赖范围（只用 Max/Live 自带对象）、许可摘要、联系邮箱 |
+| `README.txt` | 作品名与包内设备名的对应（现为 `Spectral Dissector.amxd`；早期包内叫 `Spectral Separator.amxd`，旧包若仍用旧名需写明两者是同一件作品）、保存时的 Max 版本、运行与编辑所需环境、依赖范围（只用 Max/Live 自带对象，含内置 `gen~`，无第三方外部对象）、许可摘要、联系邮箱 |
 
-- **不要改动 `.amxd` 的字节**：只解包、加文本、重新打包。改包前后 `.amxd` 的 sha256 必须一致（2026-10-07 实测：`359e04aa…7d66`，包内设备 901152 字节）。
+- **不要改动 `.amxd` 的字节**：只解包、加文本、重新打包。改包前后 `.amxd` 的 sha256 必须一致（2026-12-10 实测：26.11.08 包内设备 1,104,550 字节，sha256 `644d6e66…`；早期 26.09.12 包是 901,152 字节）。
 - `.amxd` 里的 patcher JSON 与 `jsui` 用的 `.js` 都是明文可读的 —— 许可声明的实际作用是**告知边界，不是技术保护**，写条款时不必假设它拦得住谁。
 
-**立场（2026-10-07 作者定，不是默认值，改之前先问）**：「保留所有权利＋免费使用」。允许个人与商业作品使用、允许自用修改；禁止再分发、转售。**不是 MIT／GPL** —— 版权由曹浩轩与闫开共有（新版实现与 UI 为闫开），给出修改权与再分发权需要他同意。
+**立场（2026-12-10 修订；默认沿用 2026-10-07 版，改之前先问作者）**：默认仍是「保留所有权利＋免费使用」—— 允许个人与商业作品使用、允许自用修改；禁止再分发、转售。**例外：SPECTRAL DISSECTOR 自 2026-12-10 起改为 GPL-3.0-or-later**（源码发布及此后版本；此前分发的 M4L 旧副本仍按当时的旧条款，不追溯）。改协议须共作者同意：M4L 版权由曹浩轩与闫开共有（新版实现与 UI 为闫开），本次开源已取得闫开的书面同意。
 
-**选协议之前必须先查依赖**：若包内链接了 GPL 外部对象（HISSTools、FluCoMa 之类），宽松协议就选不了。查法是解包读 patcher JSON 的对象名与 `dependency_cache`。SPECTRAL DISSECTOR 实测 42 个对象名与 15 项依赖**全部是 Max/Live 自带**（`pfft~`、`plugin~`、`plugout~`、`live.*`），无 `gen~`、无第三方外部对象 —— 所以协议可自由选。
+**选协议之前必须先查依赖**：若包内链接了 GPL 外部对象（HISSTools、FluCoMa 之类），宽松协议就选不了。查法是解包读 patcher JSON 的对象名与 `dependency_cache`。SPECTRAL DISSECTOR 实测**全部是 Max/Live 自带**（`pfft~`、`plugin~`、`plugout~`、`live.*`，以及 Max 内置的 `gen~`），无第三方外部对象 —— 所以协议可自由选。
 
 **信息栏对应**：每件有下载的作品，信息栏必须有 `许可` 行，位置固定在 `公开记录` 之后、`状态` 之前；中英各一句，末句指向包内 `LICENSE.txt`。
 
@@ -537,6 +537,7 @@ const sub = ((project.subtitle || project.brief || {})[App.I18n.currentLang]) ||
 - **`idle` 必须是独立分支**：用户主动关闭后，按钮和状态行都要留下重新开始的入口。曾经把 `idle` 落进「requesting／suspended／unavailable」那组兜底分支（它们的处理正好相反：不显示按钮），结果按钮被 `display:none` 隐藏、状态行被清空，页面再也回不到聆听状态
 - 布局：`.wwhbh-mic` 为 flex，状态行 `flex:1`，按钮 `width:auto`（不再满宽）；移动端 gap/字号/padding 另行收窄
 - **浏览器限制**：`getUserMedia` 无需手势，但 `AudioContext` 受自动播放策略约束。流程为「自动申请 → 建图 → 立即 resume → 失败则等页面任意首次手势（pointerdown／keydown／touchend）恢复」。挂起期间必须保留可点提示，这是无法绕过的限制
+- **麦克风约束（2026-12-09 定）**：`{ echoCancellation: true, noiseSuppression: false, autoGainControl: true }` —— 只关降噪（NS 会削鼓声与房间底噪），保留回声消除与自动增益；理由、实测与真机限制见《程序编写说明》§8.3
 - **隐私**：麦克风自动开启，因此运行中必须始终提供显式关闭入口（按钮为「关闭」）
 - 对外接口：`App.initWwhbh(btnEl, statusEl)` 与 `App.refreshWwhbhUI()`（语言切换时刷新状态行与按钮文案，不改运行状态）
 

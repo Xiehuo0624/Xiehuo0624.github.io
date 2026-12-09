@@ -15,6 +15,30 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
    * ======================================================== */
   const entries = [
     {
+      date: '2026-12-10',
+      title: {
+        zh: 'SPECTRAL DISSECTOR 换 26.11.08 GPL 下载包，页面补 M4L 开源说明与源码链接',
+        en: 'Spectral Dissector: M4L 26.11.08 GPL package, open-source notes and source links'
+      },
+      brief: {
+        zh: 'M4L 版改 GPL-3.0-or-later：下载包换 26.11.08、信息栏与源码链接同步，技术介绍按新版重写。',
+        en: 'The M4L version is now GPL-3.0-or-later: the 26.11.08 package replaces the old download, info bar and source links updated, How it works rewritten for its controls.'
+      },
+      media: ''
+    },
+    {
+      date: '2026-12-09',
+      title: {
+        zh: 'WWHBH 麦克风只关降噪：鼓声与房间声不再被滤掉',
+        en: 'WWHBH microphone: noise suppression off, drums and room tone kept'
+      },
+      brief: {
+        zh: '麦克风改为只关降噪、保留回声消除与自动增益；鼓声与房间底噪不再被削，-18 dB 反馈行为不变。',
+        en: 'The microphone now disables noise suppression only, keeping echo cancellation and auto gain; drums and room tone survive and the -18 dB feedback stays unchanged.'
+      },
+      media: ''
+    },
+    {
       date: '2026-12-09',
       title: {
         zh: 'SPECTRAL DISSECTOR 页补 VCV Rack 版本：一节正文、六行信息栏与深浅面板截图',

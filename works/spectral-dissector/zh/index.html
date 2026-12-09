@@ -21,7 +21,7 @@
    同一份字体白下一遍（实测中文作品页 809.5KB → 补齐后 541.8KB）。
    版本号**不再在这里硬编码**，由 mainFontHref() 从 base.css 现读 —— 见那个函数的注释。 */
 (function(){try{var fired=false;
-function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=7d9d86fe';document.head.appendChild(f);}
+function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=03558b20';document.head.appendChild(f);}
 if(document.documentElement.dataset.lang==='zh'){pre();return;}
 document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('#lang-toggle'))pre();},true);
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lang-toggle')pre();},true);
@@ -51,7 +51,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=58">
+<link rel="stylesheet" href="css/base.css?v=60">
 <link rel="stylesheet" href="css/nav.css?v=4">
 <link rel="stylesheet" href="css/project.css?v=27">
 <!-- 中日韩字体只在中文界面才需要（英文全站走 PlainZero / DejaVu Sans Mono，
@@ -90,12 +90,12 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
     <div id="ecce-desc" data-desc-lang="zh"><span class="work-meta">
 <span class="work-meta-k">创作年份</span><span class="work-meta-v">2025–2026</span>
 <span class="work-meta-k">形态</span><span class="work-meta-v">Max for Live 与 VCV Rack 插件：基频、谐波、瞬态与噪音分离</span>
-<span class="work-meta-k">规格</span><span class="work-meta-v">八个谐波频带＋一条 Cepstrum 带（Band 9）＋一条打击带（Perc，Band 10）＋ Dry 干路；全部共用一个 pfft~，延迟对齐 4032 samples。VCV Rack 版为同一条 DSP 链，12 路输出（含 Mix）与 8 路 CV</span>
+<span class="work-meta-k">规格</span><span class="work-meta-v">八个谐波频带＋一条 Cepstrum 带（Band 9）＋一条打击带（Perc，Band 10）＋ Dry 干路；全部共用一个 pfft~，延迟对齐 4032 samples。VCV Rack 版为同一架构，12 路输出（含 Mix）与 8 路 CV</span>
 <span class="work-meta-k">分工</span><span class="work-meta-v">算法与架构：我；初版并联 Spectral Gates 的 pfft~：任时弘；新版本的实现与 UI：闫开；VCV Rack 版移植：我</span>
-<span class="work-meta-k">公开记录</span><span class="work-meta-v">本站可下载 M4L 版；VCV Rack 版发布在 VCV Library（2.9.0，Spectral Dissector 与 Spectral Dissector EXP 两个模块）；暂无外部使用记录</span>
-<span class="work-meta-k">许可</span><span class="work-meta-v">M4L 版：保留所有权利。个人与商业作品可免费使用，可自用修改；禁止再分发、转售，详见包内 LICENSE.txt。VCV Rack 版：GPL-3.0-or-later 开源</span>
+<span class="work-meta-k">公开记录</span><span class="work-meta-v">本站可下载 M4L 26.11.08 版（GPL-3.0-or-later）；VCV Rack 版发布在 VCV Library（2.9.0，Spectral Dissector 与 Spectral Dissector EXP 两个模块）；暂无外部使用记录</span>
+<span class="work-meta-k">许可</span><span class="work-meta-v">两个版本均以 GPL-3.0-or-later 开源：可自由使用、修改、再分发，再分发或衍生作品须同样开源并提供源码；本次开源发布之前分发的 M4L 旧副本仍按当时的「保留所有权利」条款。详见包内 LICENSE.txt</span>
 <span class="work-meta-k">状态</span><span class="work-meta-v">持续开发</span>
-<span class="work-meta-k">资料</span><span class="work-meta-v">初版界面截图（正文）；当前版界面截图（页首）；路由菜单截图（正文）；VCV Rack 版深浅面板截图（正文）；《习作》全曲录音（页末）；使用教程视频（YouTube，制作中）</span>
+<span class="work-meta-k">资料</span><span class="work-meta-v">初版界面截图（正文）；界面截图（页首，较早构建）；路由菜单截图（正文）；VCV Rack 版深浅面板截图（正文）；《习作》全曲录音（页末）；使用教程视频（YouTube，制作中）</span>
 </span>
 
 <a class="tt-download" href="data/spectral-dissector/Spectral%20Dissector.zip" download>↓ 下载 Spectral Dissector</a>
@@ -108,7 +108,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 
 <br><br>
 
-Spectral Dissector 是一件把声音拆成基频、谐波、瞬态与噪音的 Max for Live 插件。
+Spectral Dissector 是一件把声音拆成基频、谐波、瞬态与噪音的插件：最初是 Max for Live 设备，后来移植到了 VCV Rack。
 
 <br><br>
 
@@ -116,7 +116,7 @@ Spectral Dissector 是一件把声音拆成基频、谐波、瞬态与噪音的 
 
 <img src="img/spectral-dissector-1.webp" alt="最初版本的Spectral Dissector（Spectral Bank）Max for Live插件截图" loading="lazy" decoding="async" style="display:block;width:100%;margin:16px 0">
 
-Max for Live 版在本站可以直接下载（见页首链接），许可写在信息栏与包内 LICENSE.txt；VCV Rack 版从 2026 年 8 月起以开源方式发布，见下文「VCV 版本」。
+M4L 设备仍可在本站直接下载（见页首链接）；M4L 版与 VCV Rack 版都以 GPL-3.0-or-later 开源，M4L 源码在 <a class="work-link" href="https://github.com/Xiehuo0624/SpectralDissector-M4L" target="_blank" rel="noopener">GitHub</a>，VCV 版的获取与源码见下文「VCV 版本」。许可写在信息栏与包内 LICENSE.txt。
 
 <br><br>
 
@@ -235,7 +235,7 @@ Ircam iana~ &amp; ASAP
 
 <br><br>
 
-先调整 HPSS 区域把 Perc 信号分离出来，再调整 Cepstrum 区域把稳定的噪音与气声分离。之后只需要调整 <strong>Main Threshold</strong>（全部频带的统一阈值）、<strong>Spacing</strong>（各谐波带之间的响度差）、<strong>Tilt</strong>（高低频补偿）、<strong>Rise / Fall</strong>（瞬态的起落）与 <strong>Focus</strong>（频带交叠的锐度），你就可以在 Harmonic Bands 中得到分离成最多 8 Bands 的谐波成分。
+先调整 HPSS 区域把 Perc 信号分离出来，再调整 Denoise 区域（Gate、Detail 与 Cepstrum 开关）把稳定的噪音与气声分离。之后主要调整 <strong>Threshold</strong>（各频带阈值梯子的起点）、<strong>Spacing</strong>（每倍谐波的响度差）、<strong>Tilt</strong>（高低频补偿）与 <strong>Band Sharp</strong>（级联掩码的陡度）；<strong>Stability</strong> 控制分带输入平滑的释放时间（100–600 ms），用来压住频带切换时的抖动。这样你就能在 Harmonic Bands 中得到分离成最多 8 Bands 的谐波成分。
 
 <br><br>
 
@@ -249,7 +249,7 @@ Perc Band 与谐波频带之间是一对严格互补的掩码：打击成分走 
 
 <br><br>
 
-移植没有另起一套算法：4096 点 STFT（Hann 窗、4 倍重叠）、逐 bin 的 HPSS、倒谱噪声包络与级联掩码都照旧；八条谐波带、Band 9 噪声、Band 10 打击与 Dry 共用同一条重建链，Perc 依旧从 Bands 1–9 里扣除，逐 bin 相加为 1。默认参数按同一套运行时值对齐；移植后用同一套测试与离线参考模型逐项对拍，默认设置下的输出与原版数值等价（在容差内）。
+移植没有另起一套算法：4096 点 STFT（Hann 窗、4 倍重叠）、逐 bin 的 HPSS、倒谱噪声包络与级联掩码都照旧；八条谐波带、Band 9 噪声、Band 10 打击与 Dry 共用同一条重建链，Perc 依旧从 Bands 1–9 里扣除，逐 bin 相加为 1。默认参数按同一套运行时值对齐；移植后用同一套测试与离线参考模型逐项对拍，默认设置下的输出与原版数值等价（在容差内）。需要说明的是，M4L 现在可下载的 26.11.08 构建与 VCV 2.9.0 已经不完全同步：VCV 版往前走了，而与最新算法对齐的新 .amxd 还在制作中。
 
 <br><br>
 
@@ -267,7 +267,7 @@ Spectral Dissector EXP 是它的右声道扩展器：贴在主模块右侧会自
 
 <br><br>
 
-VCV 版可以在 <a class="work-link" href="https://library.vcvrack.com/Xiehuo" target="_blank" rel="noopener">VCV Library</a> 里订阅（免费），源码在 <a class="work-link" href="https://github.com/Xiehuo0624/SpectralDissector-VCV" target="_blank" rel="noopener">GitHub</a>，许可为 GPL-3.0-or-later。Max for Live 版仍在本站下载，许可不变：保留所有权利，详见信息栏与包内 LICENSE.txt。
+VCV 版可以在 <a class="work-link" href="https://library.vcvrack.com/Xiehuo" target="_blank" rel="noopener">VCV Library</a> 里订阅（免费），源码在 <a class="work-link" href="https://github.com/Xiehuo0624/SpectralDissector-VCV" target="_blank" rel="noopener">GitHub</a>，许可为 GPL-3.0-or-later。M4L 版也按同一许可开源：设备仍可在本站下载，源码在 <a class="work-link" href="https://github.com/Xiehuo0624/SpectralDissector-M4L" target="_blank" rel="noopener">GitHub</a>。
 
 <br><br>
 

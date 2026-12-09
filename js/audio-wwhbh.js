@@ -14,6 +14,27 @@
   const DELAY_S   = 90;      // 与作品说明一致：90 秒延时
   const FB_DB     = -18;     // 反馈量 -18dB（作品说明里的 -12 ~ -18dB 区间下限）
 
+  /* 麦克风约束（2026-12-09 定）：只关噪声抑制，保留回声消除与自动增益。
+   *
+   * 为什么关 NS：NS 是给语音通话设计的，会把鼓声/房间底噪当噪声削掉。同一段鼓 loop
+   * 在 Chrome 假设备上实测：单开 NS 比全关低约 5.6 dB，且瞬态被削、音色变闷。这件作品
+   * 的材料就是房间本身（见 js/project-data.js 里 wwhbh 的 media 注释），不该把房间声滤掉。
+   *
+   * 为什么保留 AEC：关掉 AEC 等于把「扬声器→麦克风」的物理回授真的接进来，每轮衰减
+   * 就不再是图内那条 -18dB（变成 20log10(0.126 + 房间增益)），会随设备/音量漂移，房间
+   * 增益大时还可能增长。保 AEC 才能让作品说明里的「每轮轻 18 分贝」保持确定。
+   *
+   * 为什么保留 AGC：公开站点的设备、距离、音量差异很大，AGC 把输入电平拉平；它同时也
+   * 是电平过高时的安全压缩。
+   *
+   * 注意：constraints 只管浏览器这一层。iOS 的系统语音处理、蓝牙耳机 DSP、macOS 的
+   * 麦克风模式不受它控制，真机上可能仍会加工（见《程序编写说明》§8.3）。 */
+  const MIC_CONSTRAINTS = {
+    echoCancellation: true,
+    noiseSuppression: false,
+    autoGainControl: true
+  };
+
   const FB_LINEAR = Math.pow(10, FB_DB / 20);
   const GESTURES  = ['pointerdown', 'keydown', 'touchend'];
 
@@ -117,7 +138,7 @@
     }
 
     try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: MIC_CONSTRAINTS });
     } catch(err){
       starting = false;
       setState('denied');
