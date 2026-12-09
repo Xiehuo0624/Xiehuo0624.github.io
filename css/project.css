@@ -216,6 +216,11 @@ h2 .work-sub{
 .tt-block .tt-h{font-weight:700}
 .tt-download{display:inline-block;margin-top:0;font-size:13px;letter-spacing:0.5px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
 .tt-download:hover{background:var(--fg);color:var(--bg)}
+/* 正文里的站外链接（2026-12-09 首次出现：Spectral Dissector 页的 VCV Library / GitHub）。
+   正文没有全局 a 规则，浏览器默认的蓝色下划线会打断全站黑白配色，故给一条与
+   .tt-download 同源的墨色链接；新窗口打开（外部地址）。 */
+.work-link{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.work-link:hover{background:var(--fg);color:var(--bg)}
 
 /* ===== EDGE layout ===== */
 .edge-panel{display:none;flex-direction:column;align-items:center;padding:80px 40px 40px}

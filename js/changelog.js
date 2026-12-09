@@ -17,6 +17,18 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
     {
       date: '2026-12-09',
       title: {
+        zh: 'SPECTRAL DISSECTOR 页补 VCV Rack 版本：一节正文、六行信息栏与深浅面板截图',
+        en: 'Spectral Dissector page: the VCV Rack version, six info-bar rows and dark/light panel screenshots'
+      },
+      brief: {
+        zh: '补 VCV Rack 版本一节（移植、扩展、获取），同步六行信息栏，配深浅面板截图。',
+        en: 'A VCV Rack section (port, extensions, where to get it), six updated info-bar rows and light/dark panel screenshots.'
+      },
+      media: 'img/spectral-dissector-vcv-dark.webp'
+    },
+    {
+      date: '2026-12-09',
+      title: {
         zh: 'EDGEDGEDGE 照片区补系统全景，横幅跨整行',
         en: 'Edgedgedge: a full-width system photo in the live gallery'
       },

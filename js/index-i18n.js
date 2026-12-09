@@ -39,7 +39,7 @@ App.INDEX_I18N = {
   labelFetMixer:{ zh:'2025–2026 · 空间混音器 / 可演奏的电子乐器',           en:'2025–2026 · Spatial mixer / playable electronic instrument' },
   labelRiverrun:{ zh:'2026 · 交互式声音作品',                              en:'2026 · Interactive sound work' },
   labelEdgedgedge:{ zh:'2025 · 回授声音演出，两名演奏员',                   en:'2025 · A feedback sound performance for two performers' },
-  labelSpectral:{ zh:'2025–2026 · Max for Live 插件：基频、谐波、瞬态与噪音分离', en:'2025–2026 · A Max for Live plugin: fundamental, harmonic, transient and noise separation' },
+  labelSpectral:{ zh:'2025–2026 · Max for Live / VCV Rack 插件：基频、谐波、瞬态与噪音分离', en:'2025–2026 · Max for Live / VCV Rack plugin: fundamental, harmonic, transient and noise separation' },
   labelEcce:    { zh:'2024 · 半即兴的声音剧场，两位表演者',                  en:'2024 · A semi-improvised sound theatre piece for two performers' },
   /* wwhbh 的形态在信息栏里是一整句（中 39 字 / 英 113 词），展签只留前半句（作者 2026-10-09 定） */
   labelWwbh:    { zh:'2024 · 麦克风—扬声器回授的声音概念',                  en:'2024 · A microphone–loudspeaker feedback concept' },

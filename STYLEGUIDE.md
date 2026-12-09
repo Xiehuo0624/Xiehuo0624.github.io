@@ -447,6 +447,8 @@ const sub = ((project.subtitle || project.brief || {})[App.I18n.currentLang]) ||
 
 **信息栏对应**：每件有下载的作品，信息栏必须有 `许可` 行，位置固定在 `公开记录` 之后、`状态` 之前；中英各一句，末句指向包内 `LICENSE.txt`。
 
+**站外链接（2026-12-09 首次出现）**：正文里的外部链接用 `class="work-link"`、`target="_blank" rel="noopener"`（新窗口打开）。正文没有全局 `a` 规则，浏览器默认的蓝字下划线会打断全站黑白配色，故 `.work-link` 与 `.tt-download` 同源：墨色字、1px 底线，悬停反色。首次使用是 SPECTRAL DISSECTOR 页的 VCV Library 与 GitHub 两个入口；站内链接继续走 `App.projectHref()`／导航等既有组件，不要套 `.work-link`。
+
 ### 作品正文分节小标题：固定骨架
 
 每件作品的正文用固定的七个小标题，顺序固定，由 `.work-sec` 承载。目的是让评审在 90 秒内能在任意一件作品上定位到同一类信息（六层标准见 `docs/研究生申请作品集审计.md`）。

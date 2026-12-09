@@ -21,7 +21,7 @@
    同一份字体白下一遍（实测中文作品页 809.5KB → 补齐后 541.8KB）。
    版本号**不再在这里硬编码**，由 mainFontHref() 从 base.css 现读 —— 见那个函数的注释。 */
 (function(){try{var fired=false;
-function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=6a652685';document.head.appendChild(f);}
+function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=7d9d86fe';document.head.appendChild(f);}
 if(document.documentElement.dataset.lang==='zh'){pre();return;}
 document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('#lang-toggle'))pre();},true);
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lang-toggle')pre();},true);
@@ -51,9 +51,9 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=57">
+<link rel="stylesheet" href="css/base.css?v=58">
 <link rel="stylesheet" href="css/nav.css?v=4">
-<link rel="stylesheet" href="css/project.css?v=26">
+<link rel="stylesheet" href="css/project.css?v=27">
 <!-- 中日韩字体只在中文界面才需要（英文全站走 PlainZero / DejaVu Sans Mono，
      用不到 SourceHanSansSC）。它的 Regular + Bold 合计 599KB，无条件 preload
      等于让每个英文读者白等半兆字节，所以改由上面的内联脚本按语言条件注入。
@@ -89,13 +89,13 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lan
   <div class="ecce-text">
     <div id="ecce-desc" data-desc-lang="en"><span class="work-meta">
 <span class="work-meta-k">Year</span><span class="work-meta-v">2025–2026</span>
-<span class="work-meta-k">Type</span><span class="work-meta-v">A Max for Live plugin: fundamental, harmonic, transient and noise separation</span>
-<span class="work-meta-k">Specs</span><span class="work-meta-v">Eight harmonic bands, one cepstrum band (Band 9) and one percussive band (Perc, Band 10), plus a Dry path; all of them share one <code>pfft~</code>, delay-aligned at 4032 samples</span>
-<span class="work-meta-k">Roles</span><span class="work-meta-v">Algorithm and architecture: me; the <code>pfft~</code> of the first parallel Spectral Gates: 任时弘; implementation and UI of the new version: 闫开</span>
-<span class="work-meta-k">Shown</span><span class="work-meta-v">Downloadable from this site (current version); no external use so far</span>
-<span class="work-meta-k">License</span><span class="work-meta-v">All rights reserved. Free for personal and commercial use; modification for own use permitted; redistribution and resale prohibited. See LICENSE.txt in the package.</span>
+<span class="work-meta-k">Type</span><span class="work-meta-v">Max for Live and VCV Rack plugins: fundamental, harmonic, transient and noise separation</span>
+<span class="work-meta-k">Specs</span><span class="work-meta-v">Eight harmonic bands, one cepstrum band (Band 9) and one percussive band (Perc, Band 10), plus a Dry path; all of them share one <code>pfft~</code>, delay-aligned at 4032 samples. The VCV Rack version runs the same DSP chain with 12 outputs (including Mix) and 8 CV inputs</span>
+<span class="work-meta-k">Roles</span><span class="work-meta-v">Algorithm and architecture: me; the <code>pfft~</code> of the first parallel Spectral Gates: 任时弘; implementation and UI of the new version: 闫开; VCV Rack port: me</span>
+<span class="work-meta-k">Shown</span><span class="work-meta-v">Downloadable from this site (current M4L version); the VCV Rack version is published in the VCV Library (2.9.0, two modules); no external use so far</span>
+<span class="work-meta-k">License</span><span class="work-meta-v">M4L version: all rights reserved. Free for personal and commercial use; modification for own use permitted; redistribution and resale prohibited. See LICENSE.txt in the package. VCV Rack version: GPL-3.0-or-later.</span>
 <span class="work-meta-k">Status</span><span class="work-meta-v">In development</span>
-<span class="work-meta-k">Media</span><span class="work-meta-v">Screenshot of the first version (in the text); screenshot of the current version (top of page); routing menu screenshot (in the text); complete recording of 《习作》 (end of page); usage tutorial video (YouTube, in progress)</span>
+<span class="work-meta-k">Media</span><span class="work-meta-v">Screenshot of the first version (in the text); screenshot of the current version (top of page); routing menu screenshot (in the text); light and dark panel screenshots of the VCV Rack version (in the text); complete recording of 《习作》 (end of page); usage tutorial video (YouTube, in progress)</span>
 </span>
 
 <a class="tt-download" href="data/spectral-dissector/Spectral%20Dissector.zip" download>↓ Download Spectral Dissector</a>
@@ -116,7 +116,7 @@ Its first form was a set of six parallel Spectral Gates whose thresholds were ch
 
 <img src="img/spectral-dissector-1.webp" alt="Screenshot of the initial version of the Spectral Dissector (Spectral Bank) Max for Live device" loading="lazy" decoding="async" style="display:block;width:100%;margin:16px 0">
 
-The plugin can be downloaded from this site (link at the top of the page); the licence is stated in the info bar and in LICENSE.txt inside the package.
+The Max for Live version can be downloaded from this site (link at the top of the page); the licence is stated in the info bar and in LICENSE.txt inside the package. The VCV Rack version has been released as open source since August 2026 — see the VCV version section below.
 
 <br><br>
 
@@ -240,6 +240,34 @@ You first adjust the HPSS section to pull the percussive signal out, then the ce
 <br><br>
 
 The Perc Band and the harmonic bands are separated by a strictly complementary pair of masks: percussive content goes to <code>perc_mask</code>, while the harmonic bands multiply their reconstruction by <code>1 - perc_mask</code>. The two sum to the original input, sample for sample, with no added FFT analysis or latency. The envelope-compensation algorithm is temporarily removed in the current version because it conflicts with cepstrum and HPSS.
+
+<br><br>
+
+<span class="work-sec">VCV version</span>
+
+In August 2026 I ported it to VCV Rack 2; version 2.0.0 came out that month. The port is open source under GPL-3.0-or-later, and the VCV Library now carries 2.9.0, with two modules: the full Spectral Dissector (64 HP) and a right-channel expander, Spectral Dissector EXP (6 HP).
+
+<br><br>
+
+The port does not use a second algorithm: the 4096-point STFT (Hann window, 4× overlap), per-bin HPSS, cepstral noise envelope and cascade masks are all unchanged; the eight harmonic bands, Band 9 noise, Band 10 perc and Dry share one reconstruction path, percussive content is still subtracted from Bands 1–9, and the masks still sum to 1 per bin. Defaults follow the same runtime values, and the port was checked against the same tests and an offline reference model — at default settings its output is numerically equivalent to the original, within tolerance.
+
+<br><br>
+
+The VCV version adds modular interfaces the Max for Live device does not have: eight CV inputs (Threshold, Spacing, Band Sharp, Gate, Blur, Perc Focus, Detail, Tilt), each with a bipolar attenuator; every band has its own output, on/off switch and gain fader, plus a Mix output; and there is a spectrum analyser whose layers can be toggled from the legend. The right-click menu switches the FFT window size (1024 / 2048 / 4096 / 8192) and between dark and light panels. Two deviations are documented: Dry defaults to on in VCV (off in M4L), and Relative is fixed on.
+
+<br><br>
+
+<img src="img/spectral-dissector-vcv-light.webp" alt="Light panel of the VCV Rack version of Spectral Dissector (2.9.0, full module)" loading="lazy" decoding="async" style="display:block;width:100%;margin:16px 0 6px">
+<img src="img/spectral-dissector-vcv-dark.webp" alt="Dark panel of the VCV Rack version of Spectral Dissector (2.9.0, full module)" loading="lazy" decoding="async" style="display:block;width:100%;margin:0">
+<span class="work-note">The VCV Rack panel comes in dark and light themes, switched from the module's right-click menu (light above, dark below). Shown here is version 2.9.0, the full 64 HP module.</span>
+
+<br><br>
+
+Spectral Dissector EXP is its right-channel expander: placed to the right of the main module it connects automatically and brings out the twelve right-channel signals (Dry R, Band 1–10 R, Mix R); with the expander attached, the main module's outputs become mono. Remove the expander and the main module returns to stereo.
+
+<br><br>
+
+The VCV version can be subscribed to in the <a class="work-link" href="https://library.vcvrack.com/Xiehuo" target="_blank" rel="noopener">VCV Library</a> (free); the source is on <a class="work-link" href="https://github.com/Xiehuo0624/SpectralDissector-VCV" target="_blank" rel="noopener">GitHub</a>, under GPL-3.0-or-later. The Max for Live version is still downloadable from this site under its own licence: all rights reserved, as stated in the info bar and in LICENSE.txt inside the package.
 
 <br><br>
 
