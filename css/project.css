@@ -255,6 +255,11 @@ h2 .work-sub{
    数据在 js/project-data.js 的 App.imageCaptions（{ zh, en }），渲染与切语言见 js/project.js。 */
 .gallery-figure{margin:0}
 .gallery-grid figcaption{margin-top:6px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:0.3px}
+/* 横幅图（2026-12-09）：数据里的 media.wide 点名后跨满整行、按文件自身比例显示。
+   4:3 的 contain 会把 2.2:1 的照片压成一条小图、上下各留三分之一白（三列时只剩约 264px 宽），
+   跳线这类细节全靠原比例。桌面跨 3 列、手机跨 2 列，Lightbox 不受影响。 */
+.gallery-grid .gallery-figure--wide{grid-column:1/-1}
+.gallery-grid .gallery-figure--wide img{aspect-ratio:auto;background:none}
 
 /* ===== MOBILE ===== */
 @media(max-width:768px){

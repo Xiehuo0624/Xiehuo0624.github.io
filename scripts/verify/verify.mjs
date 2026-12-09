@@ -243,7 +243,8 @@ const P = [
   /* 2026-11-25：riverrun 加了硬件版演奏录像（mixer 布局的录像是生成器烤进 HTML 的 <video>，
      不是画廊图），故 n = 1 指的是播放器个数。 */
   { id: 'riverrun',           layout: 'mixer',   zh: 'riverrun',           en: 'riverrun',           media: 'video', n: 1 },
-  { id: 'edgedgedge',         layout: 'edge',    zh: 'EDGEDGEDGE',         en: 'EDGEDGEDGE',         media: 'iframe+live', n: 6 },
+  /* 2026-12-09：照片区补了第 7 张系统跳线全景（media.wide，跨整行），故 n 从 6 改为 7。 */
+  { id: 'edgedgedge',         layout: 'edge',    zh: 'EDGEDGEDGE',         en: 'EDGEDGEDGE',         media: 'iframe+live', n: 7 },
   /* 2026-12-09：spectral 页末补了《习作》全曲录音。它是正文里的 <audio class="work-audio">，
      不是 ecce 顶部的 .ecce-audio，故媒体类型从 img 改为 img+audio；位置另有专门断言。 */
   { id: 'spectral-dissector', layout: 'ecce',    zh: 'SPECTRAL DISSECTOR', en: 'SPECTRAL DISSECTOR', media: 'img+audio', n: 1 },

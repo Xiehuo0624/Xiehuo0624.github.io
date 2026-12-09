@@ -107,9 +107,15 @@ App.projects = {
       /* 2025.06.28 Trigger 现场录像，作者自己的频道。
          内嵌 URL 由 js/project.js 与 scripts/gen-projects.mjs 各自拼出，两处必须一致。 */
       videoId: 'p418kifEC_4',
+      /* 最后一张不是现场照：这套系统的跳线全景，2844×1280 的横幅（2.2:1）。
+         拍摄时间作者已记不清，故图注只写内容与拍摄者、不写日期。
+         wide 里的路径不分段分组、跨满整行并按原比例显示（4:3 的格子会把横幅压成一条、
+         上下各留三分之一白）；见 js/project.js 的 buildGalleryGrid 与 css/project.css。 */
+      wide: ['img/edgedgedge-system.webp'],
       photos: [
         'img/edgedgedge-live-01.webp', 'img/edgedgedge-live-05.webp', 'img/edgedgedge-live-07.webp',
-        'img/edgedgedge-live-08.webp', 'img/edgedgedge-live-11.webp', 'img/edgedgedge-live-12.webp'
+        'img/edgedgedge-live-08.webp', 'img/edgedgedge-live-11.webp', 'img/edgedgedge-live-12.webp',
+        'img/edgedgedge-system.webp'
       ]
     }
   },
@@ -195,6 +201,8 @@ App.imageCaptions = {
   'img/edgedgedge-live-08.webp': { zh: '2025.06.28 Trigger（上海）', en: '2025.06.28, Trigger, Shanghai' },
   'img/edgedgedge-live-11.webp': { zh: '2025.06.28 Trigger（上海）', en: '2025.06.28, Trigger, Shanghai' },
   'img/edgedgedge-live-12.webp': { zh: '2025.06.28 Trigger（上海）', en: '2025.06.28, Trigger, Shanghai' },
+  /* 拍摄时间作者已记不清：图注不编日期，只写内容与拍摄者 */
+  'img/edgedgedge-system.webp': { zh: '模块合成器，曹浩轩拍摄', en: 'Modular synthesizer, photographed by 曹浩轩' },
 
   /* The JustType Study —— 2026.10.04 Cedar Land（上海 CPARK），受邀拼盘 */
   'img/the-just-type-study-cedarland-poster.webp': { zh: '2026.10.04 Cedar Land（上海 CPARK）演出海报', en: 'Poster for 2026.10.04, Cedar Land at CPARK, Shanghai' },

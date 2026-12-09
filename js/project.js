@@ -57,6 +57,14 @@
     return (App.imageCaptions && App.imageCaptions[src]) || null;
   }
 
+  /** 跨整行的横幅：路径写在作品的 media.wide 里。
+   *  2.2:1 的照片塞进 4:3 格子会上下各留三分之一白、三列时只剩约 264px 宽，
+   *  跳线细节全丢；这类图由数据点名，跨满整行并按文件自身比例显示（见 css/project.css）。 */
+  function isWide(src){
+    const wide = (project.media && project.media.wide) || [];
+    return wide.indexOf(src) !== -1;
+  }
+
   /** 切语言：图注、分组标题与 alt 都是文字，必须跟着换；网格不重建。
    *  alt 有图注时用图注（比「作品名 — 现场照片」有信息量），没有才退回调用处的通用 alt。 */
   function applyGalleryLang(altFallback){
@@ -86,14 +94,19 @@
       img.decoding = 'async';
       img.dataset.index = String(idx);
       img.addEventListener('click', () => openLightbox(galleryImages, idx, alt));
-      if (caption) {
+      const wide = isWide(src);
+      if (caption || wide) {
         const fig = document.createElement('figure');
-        fig.className = 'gallery-figure';
-        const fc = document.createElement('figcaption');
-        fc.textContent = caption[App.I18n.currentLang] || '';
-        galleryCaptions.push({ el: fc, caption });
-        fig.appendChild(img);
-        fig.appendChild(fc);
+        fig.className = 'gallery-figure' + (wide ? ' gallery-figure--wide' : '');
+        if (caption) {
+          const fc = document.createElement('figcaption');
+          fc.textContent = caption[App.I18n.currentLang] || '';
+          galleryCaptions.push({ el: fc, caption });
+          fig.appendChild(img);
+          fig.appendChild(fc);
+        } else {
+          fig.appendChild(img);
+        }
         grid.appendChild(fig);
       } else {
         grid.appendChild(img);

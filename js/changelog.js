@@ -17,6 +17,18 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
     {
       date: '2026-12-09',
       title: {
+        zh: 'EDGEDGEDGE 照片区补系统全景，横幅跨整行',
+        en: 'Edgedgedge: a full-width system photo in the live gallery'
+      },
+      brief: {
+        zh: '照片区补第 7 张：系统跳线全景跨整行、按原比例；拍摄时间不详，图注只写内容与拍摄者。',
+        en: 'A seventh photo, the patched system, spans the full grid row at its own ratio; the date is unknown, so the caption names only the content and the photographer.'
+      },
+      media: ''
+    },
+    {
+      date: '2026-12-09',
+      title: {
         zh: '首页撤掉翻页音效，改为进入作品页时播该作品的声音',
         en: 'Homepage flips go silent; entering a work plays its entry sound'
       },

@@ -671,6 +671,24 @@ const sub = ((project.subtitle || project.brief || {})[App.I18n.currentLang]) ||
 代价是竖构图（3:4）两侧有灰边、宽幅（16:9）上下有灰边。改成 `cover` 会让网格更密，
 但 6U104HP 的 4 张竖构图与 7 张宽幅产品图会被切掉边角 —— **一行 CSS 的事，要改先问作者**。
 
+**跨整行的横幅（2026-12-09 立）**：极宽的照片（如 EDGEDGEDGE 的模块合成器
+`img/edgedgedge-system.webp`，2844×1280 ≈ 2.2:1）不套 4:3 —— 塞进格子会上下各留约三分之一白、
+三列时只剩约 264px 宽，跳线细节全丢。做法是在作品数据的 `media.wide` 里点名路径：
+
+```js
+media: { type: 'youtube', videoId: '…', wide: ['img/edgedgedge-system.webp'],
+         photos: ['img/edgedgedge-live-01.webp', …, 'img/edgedgedge-system.webp'] }
+```
+
+网格里该图的 `<figure>` 加 `.gallery-figure--wide`：`grid-column:1/-1`（桌面跨 3 列、
+手机跨 2 列），`<img>` 的 `aspect-ratio` 改回 `auto`、按文件自身比例显示；桌面 800×360、
+手机 358×161。**只影响网格布局，Lightbox 仍是 `object-fit:contain` 的全屏图**。
+没有点名的图一律按上表的 4:3 处理。
+
+**图注没有日期时**：站里图注的口径是「哪一次、什么场合」（日期 + 场地 + 活动名），
+但拍摄时间无从确认时**不编日期**，只写拍的是什么、谁拍的（EDGEDGEDGE 的系统照即如此：
+「模块合成器，曹浩轩拍摄」）。缺日期这件事本身不写进图注。
+
 **数据结构**（`js/project-data.js`）：
 
 ```js
