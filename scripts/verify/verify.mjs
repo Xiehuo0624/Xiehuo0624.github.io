@@ -1943,15 +1943,18 @@ console.log('=== 二十、进入作品页的声音：首页无声、顶卡传 id
       dbg: window.__entryDebug || null,
       api: (window.App && App.CardSoundEntry && App.CardSoundEntry._debug) || null,
       script: [...document.scripts].some(s => /card-sound-entry\.js/.test(s.src || '')),
+      entrySrc: ([...document.scripts].map(s => s.src).find(s => /card-sound-entry\.js/.test(s)) || ''),
       toggle: !!document.getElementById('sound-toggle')
     }))()`);
     checkTrue('点顶层卡片后进入作品页', /^\/works\/[-a-z0-9]+\//.test(out.path));
     check('作品页加载了 card-sound-entry.js', out.script, true);
+    check('作品页加载的 entry 脚本是 v=7', /card-sound-entry\.js\?v=7$/.test(out.entrySrc), true);
     check('作品页没有 [♪] 开关', out.toggle, false);
     checkTrue('进入声已起播（__entryDebug 有 id）', !!(out.dbg && out.dbg.id));
+    check('进入声播放时 AudioContext 是 running', out.dbg && out.dbg.state, 'running');
     check('进入声 id 与顶层卡片一致', out.dbg && out.dbg.id, top.id);
     checkTrue('进入声时长 > 2s', !!(out.dbg && out.dbg.dur > 2));
-    const reqs = v.net.all.filter(x => /\/audio\/cards\/[a-z0-9-]+\.mp3\?v=2$/.test(x));
+    const reqs = v.net.all.filter(x => /\/audio\/cards\/[a-z0-9-]+\.mp3\?v=6$/.test(x));
     checkTrue('进入声音频请求是 200', reqs.length > 0 && reqs.every(x => x.startsWith('200 ')));
     await v.close();
   }

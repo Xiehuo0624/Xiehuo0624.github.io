@@ -17,6 +17,18 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
     {
       date: '2026-12-10',
       title: {
+        zh: '进入作品页音效改短淡出并降低播放增益',
+        en: 'Work-page entry sound: shorter fade-out and lower playback gain'
+      },
+      brief: {
+        zh: '进页音效统一 100ms 淡出、播放增益降到 0.40（约 −28 LUFS），6U 重导到峰值不超标。',
+        en: 'Entry sounds get a 100 ms fade-out and 0.40 playback gain (~−28 LUFS); 6U is re-exported under the peak ceiling.'
+      },
+      media: ''
+    },
+    {
+      date: '2026-12-10',
+      title: {
         zh: 'VCV 版本面板图改为一张、跟随站点深浅色；信息栏注明 M4L 构建落后于 VCV',
         en: 'One VCV panel image that follows the site theme; the info bar notes the M4L build lags VCV'
       },
