@@ -15,6 +15,18 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
    * ======================================================== */
   const entries = [
     {
+      date: '2026-12-21',
+      title: {
+        zh: '卡片音效先从线上撤下归档，站点恢复无声',
+        en: 'Card sounds archived and removed; the site returns to silence'
+      },
+      brief: {
+        zh: '卡片/进作品页音效撤下并归档；首页与作品页恢复完全无声，卡片上抬保留。',
+        en: 'Card and entry sounds are removed from the site and archived; homepage and work pages are silent again, with card lift kept.'
+      },
+      media: ''
+    },
+    {
       date: '2026-12-10',
       title: {
         zh: '进入作品页音效改短淡出并降低播放增益',

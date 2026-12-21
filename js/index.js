@@ -400,10 +400,6 @@ document.getElementById('name-easter').addEventListener('click', () => alert('�
         : (typeof App.langHref === 'function')
           ? App.langHref(card.dataset.href)
           : card.dataset.href;
-      /* 交给作品页：作品页加载后读这个标记，播放该作品的进入声。 */
-      if (id) {
-        try { sessionStorage.setItem('cardEntrySound', JSON.stringify({ id, ts: Date.now() })); } catch(err){}
-      }
       if (href) window.location.href = href;
     } else if (lastPointerType !== 'touch') {
       bringToTop(card);                        /* 触摸点击不置顶（作者 2026-10-09 定） */

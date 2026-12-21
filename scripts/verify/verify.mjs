@@ -1903,32 +1903,34 @@ console.log('=== 十九、首访幕布：无 JS 不出现、首次出现、关�
   check('中文页：使用说明是中文', zhState.use, '点开卡片阅读作品详情，拖动以选择卡片');
 }
 
-/* ---------- 二十、进入作品页的声音（2026-12-09 定） ----------
-   首页完全无声：翻页、滚轮、方向键、点下层卡片置顶都不响。
-   只有点顶层卡片进作品页时，首页把 id 写进 sessionStorage，作品页加载后播该作品的
-   进入声（Spectral Dissector 7.2s，其余 2.5s）；直接打开作品页不响。
-   断言三组：① 首页没有音效脚本、开关或音频请求；② 点顶层卡片后作品页加载并起播；
-             ③ 直开作品页不播、也不请求音频。 */
-console.log('=== 二十、进入作品页的声音：首页无声、顶卡传 id、作品页起播 ===');
+/* ---------- 二十、卡片音效已归档：线上完全无声（2026-12-21） ----------
+   作者 2026-12-21 定：卡片/进入作品页音效从线上撤下，归档到本地 docs/archive/card-sound-2026-12/
+   与 git tag `archive/card-sound-2026-12`；整个站点不再自动出声。
+   断言三组：① 首页没有音效脚本、开关、sessionStorage 交接或音频请求；
+             ② 点顶层卡片进入作品页后没有 entry 脚本 / API / 请求 / 标记；
+             ③ 直开作品页同样无声。 */
+console.log('=== 二十、卡片音效已归档：首页与作品页都没有音效 ===');
 {
-  /* ① 首页：不再有卡片音效脚本 / 开关 / 音频请求 */
+  /* ① 首页 */
   {
     const v = await visit('/', { waitMs: 1600 });
     const info = await v.evaluate(`(() => ({
       script: [...document.scripts].some(s => /card-sound/.test(s.src || '')),
       toggle: !!document.getElementById('sound-toggle'),
       liftInner: document.querySelectorAll('#stack .card .card-inner').length,
-      api: typeof (window.App && App.CardSound)
+      api: typeof (window.App && (App.CardSound || App.CardSoundEntry)),
+      flag: (() => { try { return sessionStorage.getItem('cardEntrySound'); } catch(e){ return 'err'; } })()
     }))()`);
-    check('首页不再加载卡片音效脚本', info.script, false);
+    check('首页不加载任何卡片音效脚本', info.script, false);
     check('首页没有 [♪] 开关', info.toggle, false);
     check('首页 8 张卡片都还在（含 card-inner 抬升层）', info.liftInner, 8);
-    check('首页没有 App.CardSound', info.api, 'undefined');
+    check('首页没有 App.CardSound / CardSoundEntry', info.api, 'undefined');
+    check('首页没有 cardEntrySound 标记', info.flag, null);
     check('首页没有 /audio/cards/ 请求', v.net.all.filter(x => /\/audio\/cards\//.test(x)), []);
     await v.close();
   }
 
-  /* ② 点顶层卡片 → sessionStorage 交接 → 作品页起播 */
+  /* ② 点顶层卡片 → 作品页：不写交接、不加载 entry 脚本、不请求音频 */
   {
     const v = await visit('/', { waitMs: 1600 });
     const top = await v.evaluate(`(() => {
@@ -1937,32 +1939,29 @@ console.log('=== 二十、进入作品页的声音：首页无声、顶卡传 id
       return { id: c.dataset.project, x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
     })()`);
     await v.clickAt(top.x, top.y);
-    await sleep(1900);
+    await sleep(1500);
     const out = await v.evaluate(`(() => ({
       path: location.pathname,
-      dbg: window.__entryDebug || null,
-      api: (window.App && App.CardSoundEntry && App.CardSoundEntry._debug) || null,
-      script: [...document.scripts].some(s => /card-sound-entry\.js/.test(s.src || '')),
-      entrySrc: ([...document.scripts].map(s => s.src).find(s => /card-sound-entry\.js/.test(s)) || ''),
-      toggle: !!document.getElementById('sound-toggle')
+      dbg: typeof window.__entryDebug,
+      api: typeof (window.App && App.CardSoundEntry),
+      script: [...document.scripts].some(s => /card-sound/.test(s.src || '')),
+      flag: (() => { try { return sessionStorage.getItem('cardEntrySound'); } catch(e){ return 'err'; } })()
     }))()`);
     checkTrue('点顶层卡片后进入作品页', /^\/works\/[-a-z0-9]+\//.test(out.path));
-    check('作品页加载了 card-sound-entry.js', out.script, true);
-    check('作品页加载的 entry 脚本是 v=7', /card-sound-entry\.js\?v=7$/.test(out.entrySrc), true);
-    check('作品页没有 [♪] 开关', out.toggle, false);
-    checkTrue('进入声已起播（__entryDebug 有 id）', !!(out.dbg && out.dbg.id));
-    check('进入声播放时 AudioContext 是 running', out.dbg && out.dbg.state, 'running');
-    check('进入声 id 与顶层卡片一致', out.dbg && out.dbg.id, top.id);
-    checkTrue('进入声时长 > 2s', !!(out.dbg && out.dbg.dur > 2));
-    const reqs = v.net.all.filter(x => /\/audio\/cards\/[a-z0-9-]+\.mp3\?v=6$/.test(x));
-    checkTrue('进入声音频请求是 200', reqs.length > 0 && reqs.every(x => x.startsWith('200 ')));
+    check('作品页不加载任何卡片音效脚本', out.script, false);
+    check('作品页没有 App.CardSoundEntry', out.api, 'undefined');
+    check('作品页没有 __entryDebug', out.dbg, 'undefined');
+    check('作品页没有 cardEntrySound 标记', out.flag, null);
+    check('作品页不请求 /audio/cards/', v.net.all.filter(x => /\/audio\/cards\//.test(x)), []);
     await v.close();
   }
 
-  /* ③ 直接打开作品页：不播、不请求音频 */
+  /* ③ 直接打开作品页 */
   {
     const v = await visit('/works/riverrun/', { waitMs: 1600 });
-    check('直开作品页不创建进入声', await v.evaluate('typeof window.__entryDebug'), 'undefined');
+    check('直开作品页没有 __entryDebug', await v.evaluate('typeof window.__entryDebug'), 'undefined');
+    check('直开作品页不加载卡片音效脚本',
+      await v.evaluate(`[...document.scripts].some(s => /card-sound/.test(s.src || ''))`), false);
     check('直开作品页不请求 /audio/cards/', v.net.all.filter(x => /\/audio\/cards\//.test(x)), []);
     await v.close();
   }
