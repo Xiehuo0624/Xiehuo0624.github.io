@@ -30,4 +30,4 @@ bash scripts/start-https.sh --lan    # 允许同一局域网内的设备访问
 
 ## 许可
 
-`LICENSE` 区分两类内容：代码（`css/`、`js/`、`scripts/`）为 MIT 许可；图像、音频、文字与整体视觉设计等作品内容保留所有权利，未经书面许可不得复制、转载、修改或用于商业用途。
+`LICENSE` 区分两类内容：代码（`css/`、`js/`、`scripts/`）为 MIT 许可，并附加 Non-Commercial & Claude Exclusion Clause（见 LICENSE）；图像、音频、文字与整体视觉设计等作品内容保留所有权利，未经书面许可不得复制、转载、修改或用于商业用途。
