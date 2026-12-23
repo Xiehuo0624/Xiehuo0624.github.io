@@ -1153,11 +1153,12 @@ console.log('=== 九、站内页目录式地址：关掉 JS 后内容仍在（�
 
 console.log('=== 十、爬取路径与旧地址声明 ===');
 {
-  /* 首页（英文规范地址）在无 JS 时也要指向作品列表与作品页 */
+  /* 首页无 JS 仍可通过全部作品进入各作品；未页也应保持可达。 */
   const home = await visit('/', { noJs: true, waitMs: 600 });
   const homeLinks = await home.evaluate(`[...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))`);
   checkTrue('首页无 JS 时能看到作品列表链接', homeLinks.includes('works/'));
-  checkTrue('首页无 JS 时能看到作品页链接', homeLinks.some(h => /^works\/[^/]+\/$/.test(h)));
+  checkTrue('首页无 JS 时能看到未页链接', homeLinks.includes('not-yet/'));
+  checkTrue('首页无 JS 时不再有独立作品快捷链接', !homeLinks.some(h => /^works\/[^/]+\/$/.test(h)));
   await home.close();
 
   /* 跟着链接走：首页 → 作品列表 → 作品页 */
