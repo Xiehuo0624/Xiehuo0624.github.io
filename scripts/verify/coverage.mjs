@@ -37,11 +37,11 @@ const ROOT = join(HERE, '..', '..');
 const BASE = process.env.BASE || 'http://127.0.0.1:8765';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-const IDS = ['6u104hp', 'the-just-type-study', 'the-induction-mixer', 'riverrun',
+const IDS = ['6u104hp', '3u68hp', 'the-just-type-study', 'the-induction-mixer', 'riverrun',
   'edgedgedge', 'spectral-dissector', 'ecce-homo', 'wwhbh'];
 const PATHS = [
   /* 站内页的目录式规范地址（scripts/gen-pages.mjs 生成） */
-  '/', '/zh/', '/works/', '/works/zh/', '/about/', '/about/zh/', '/changelog/', '/changelog/zh/',
+  '/', '/zh/', '/works/', '/works/zh/', '/about/', '/about/zh/', '/changelog/', '/changelog/zh/', '/not-yet/', '/not-yet/zh/',
   /* 旧地址（仍可用，也要保证字形齐全） */
   '/index.html?lang=zh', '/index.html?lang=en',
   '/about.html?lang=zh', '/about.html?lang=en',

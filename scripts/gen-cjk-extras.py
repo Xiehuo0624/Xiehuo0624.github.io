@@ -118,6 +118,13 @@ def derive_charset():
     for f in frags:
         chars |= set(COVER_RE.findall(f.read_text(encoding='utf-8')))
 
+    # NOT YET is a hand-authored bilingual page; only its visible English body contributes.
+    not_yet = (ROOT / 'not-yet' / 'index.html').read_text(encoding='utf-8')
+    body = re.search(r'<body>[\s\S]*?</body>', not_yet)
+    if body:
+        visible = re.sub(r'<!--[\s\S]*?-->|<[^>]+>', '', body.group(0))
+        chars |= set(COVER_RE.findall(visible))
+
     if not chars:
         die('推导出的字符集是空的 —— 说明英文侧已经没有中日韩字符，本字体可以删掉了')
     return chars, frags

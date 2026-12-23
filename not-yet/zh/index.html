@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-lang-fixed>
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<!-- 语言必须在首次绘制前定下来。本页与生成页同一套做法：语言写在路径里
+     （/not-yet/ 与 /not-yet/zh/），HTML 上的 data-lang 只是就位标记，没有二选一。 -->
+<script>
+/* 与生成页一致：只有中文界面才预载中日韩字体（英文全站走 PlainZero / DejaVu Sans Mono）。
+   版本号是字形内容的 sha256 前 8 位，由 scripts/gen-cjk-main.py 写入 css/base.css；
+   本页这份预载是手写模板，改字体后要跟着 base.css 一起改（verify.mjs 第十二节逐字比对）。 */
+(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=fb844521';document.head.appendChild(f);}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>未</title>
+<meta name="description" content="尚在发展的作品、工具与研究：六项已有原型或软件，四项构想与研究。">
+<link rel="canonical" href="https://caohaoxuan.com/not-yet/zh/">
+<link rel="alternate" hreflang="en" href="https://caohaoxuan.com/not-yet/">
+<link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/not-yet/zh/">
+<link rel="alternate" hreflang="x-default" href="https://caohaoxuan.com/not-yet/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xiehuo — Cao Haoxuan">
+<meta property="og:title" content="未">
+<meta property="og:description" content="尚在发展的作品、工具与研究：六项已有原型或软件，四项构想与研究。">
+<meta property="og:url" content="https://caohaoxuan.com/not-yet/zh/">
+<meta property="og:image" content="https://caohaoxuan.com/img/logo/shuihuo-180.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
+<link rel="stylesheet" href="css/base.css?v=62">
+<link rel="stylesheet" href="css/nav.css?v=4">
+<link rel="stylesheet" href="css/not-yet.css">
+<!-- 本页没有 <页面>-i18n.js：正文按语言直接写死在两份 HTML 里（同生成页的做法），
+     运行时只需要引擎合并公共字符串（返回／语言切换）。故只留 app.js 同步加载。 -->
+<script src="js/app.js"></script>
+<!-- core（defer：并行下载、按序执行、不阻塞渲染） -->
+<script defer src="js/i18n.js?v=8"></script>
+<script defer src="js/autospace.js"></script>
+<script defer src="js/nav.js?v=8"></script>
+<script defer src="js/prefetch.js"></script>
+<script defer src="js/not-yet.js"></script>
+</head>
+<body>
+
+<div class="back" data-baked="1"><a href="./zh/" data-i18n="back">[&lt;- 返回]</a><a href="not-yet/" id="lang-toggle" data-i18n="langToggle">[en] English</a></div>
+
+<div class="not-yet-page">
+
+  <header class="ny-head">
+    <h1>未</h1>
+    <p class="ny-lede">这里记录尚在发展的作品、工具与研究。有些已有原型或软件，有些仍停在构想。完成与否不是它们的共同点；它们都从尚未解决的问题出发。</p>
+  </header>
+
+  <section class="ny-group" aria-labelledby="ny-running">
+    <h2 class="ny-group-label" id="ny-running">已有原型或软件</h2>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">01</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">MOSAIC</h3>
+        <span class="ny-status">原型</span>
+      </div>
+      <p class="ny-brief">让一段声音用另一套声音的词汇重新出现。</p>
+      <p class="ny-body">MOSAIC 将输入切成短片段，在固定的语料库中寻找相似的声音，再把这些声音接起来。它不以还原输入为目标，而是关心语料库无法准确还原输入时出现的偏差。已有 VCV Rack 原型 v2.19 与硬件交接文件；实体模块尚未制作。</p>
+    <p class="ny-meta">[试听待补]</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">02</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">PLL COMPLEX VCO</h3>
+        <span class="ny-status">软件已发布</span>
+      </div>
+      <p class="ny-brief">三个振荡器，其中一个追踪另外两个振荡器共同构成的信号。</p>
+      <p class="ny-body">两个可调振荡器通过交叉同步与波形变化构成参考信号，第三个振荡器由锁相环追踪其过零点。切换 XOR、RS 与 PFD 检波器，可以在相对稳定的音高与不断变化的调制之间寻找声音。VCV Rack 版本 v2.10.0 已发布；模拟硬件尚待验证。</p>
+    <p class="ny-meta">[试听待补]</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">03</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">围棋棋盘</h3>
+        <span class="ny-status">设计＋原型</span>
+      </div>
+      <p class="ny-brief">将围棋局势及其变化组织成可演奏的声音。</p>
+      <p class="ny-body">围棋棋盘将棋局的势力分布、占据空间、提子与落子过程映射至音乐参数。它关心的是棋局紧张感能否通过另一种媒介被感知，而非为每步棋配一个音。既有研究档案记有 JUCE 原型与参数设计；演示尚待整理。</p>
+    <p class="ny-meta">[演示待补]</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">04</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">WAR AND GAMES</h3>
+        <span class="ny-status">影像实验</span>
+      </div>
+      <p class="ny-brief">把儿童游戏与战争影像放在彼此独立的两块屏幕上。</p>
+      <p class="ny-body">两个画面之间仅按可辨认的声音与节奏结构建立联系，而不将它们的内容视为等同。剪辑规则同时限制哪些材料能够配对，以及哪些关于影像的判断需要证据。已有双屏原型；影像的拍摄时间、配对规则及素材授权仍须核实，原型暂不公开。</p>
+    <p class="ny-meta">[规则与流程图待整理]</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">05</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">XENHARMONIC CHORD MACHINE</h3>
+        <span class="ny-status">软件原型</span>
+      </div>
+      <p class="ny-brief">在不同调律的音高关系中寻找与演奏和弦。</p>
+      <p class="ny-body">XCM 最初将根音和和弦结构输出为控制电压，后来发展为带八声部的声音发生器。它关心的不是简单增加调律选项，而是如何让人探索不熟悉的音高关系。已有 Mac VCV Rack 2.0.2 发行包；实体模块尚未制作，交互仍需试用。</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">06</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">8×8 神经网络 CV</h3>
+        <span class="ny-status">软件原型</span>
+      </div>
+      <p class="ny-brief">通过示范建立八路控制电压之间的关系。</p>
+      <p class="ny-body">演奏者提供输入与期望输出的示例，模块试图学习它们之间的映射。有限的示范不足以可靠决定任意八维函数，因此设计从较简单、可解释的关系出发，数据足够时才使用更复杂的模型。已有 VCV Rack 实现，实体电路尚待验证。</p>
+    </article>
+  </section>
+
+  <section class="ny-group" aria-labelledby="ny-paper">
+    <h2 class="ny-group-label" id="ny-paper">构想与研究</h2>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">07</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">记忆折叠</h3>
+        <span class="ny-status">研究中</span>
+      </div>
+      <p class="ny-brief">一场对自己的访谈，以及将访谈录音不断折叠的过程。</p>
+      <p class="ny-body">我用采访者与被采访者两个身份进行对话，尝试追问那些我并不记得自己还记得的事；随后反复折叠录音，直至不足十秒。我关心的是记忆为何不按事件发生的次序返回，以及声音能否在内容逐渐失去可辨识度时保留那段时间的痕迹。已完成一次自访谈记录与折叠试验，作品仍在发展。</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">08</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">声音生态</h3>
+        <span class="ny-status">设计</span>
+      </div>
+      <p class="ny-brief">一群声音个体，不依赖共同节拍而产生变化。</p>
+      <p class="ny-body">设想每个声音个体从不同的初始状态出发，在共享空间内受其他个体影响；音高、强度与音色都参与这种相互作用。听者感知到的节奏可能源于个体之间的关系，而非预设的拍点。现有设计包括个体、音色与空间状态，以及共同运行时的架构；完整系统尚未实现。</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">09</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">发声的裙子</h3>
+        <span class="ny-status">观念</span>
+      </div>
+      <p class="ny-brief">一件作为发声体的衣服，听音位置在衣服之内。</p>
+      <p class="ny-body">这条裙子的声音不以覆盖房间为目的，而设想在贴近身体的位置才能被完整听见。它试图让衣服本身构成一个听音空间，并追问听者与穿着者之间的距离如何改变对声音的感知。现阶段为作品构想，尚未进行材料实验。</p>
+    </article>
+
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">10</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">模拟 8-OP-FM</h3>
+        <span class="ny-status">可行性研究</span>
+      </div>
+      <p class="ny-brief">八个模拟算子与可重新连接的调制矩阵。</p>
+      <p class="ny-body">这里的八算子 FM 并不试图复刻某台既有数字合成器，而是希望让算子彼此调制的关系成为演奏的一部分。现有方案采用 SSI2130，结合过零频率调制、模拟路由矩阵与数字包络。可行性审计认为可有条件推进；下一步为台架实验和行为模型。</p>
+    </article>
+  </section>
+
+  <footer class="ny-foot">
+    <a href="works/zh/">[全部作品 →]</a>
+    <span class="ny-date">2026.12.23</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

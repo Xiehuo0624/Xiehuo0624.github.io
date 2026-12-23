@@ -15,6 +15,27 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
    * ======================================================== */
   const entries = [
     {
+      date: '2026-12-23',
+      title: { zh: '新增 3U68HP 便携机箱', en: '3U68HP wearable Eurorack case' },
+      brief: { zh: '与 Ciiyte 共同设计的 3U 68HP 机箱，新增中英文介绍与四张产品图。', en: 'A new bilingual page for the wearable Eurorack case co-designed with Ciiyte, with four product photographs.' },
+      media: ''
+    },
+    {
+      date: '2026-12-23',
+      title: { zh: 'Spectral Dissector 新增交互试听', en: 'Interactive listening for Spectral Dissector' },
+      brief: { zh: '六组声音样例、八轨混音与原声对照；试听采用 Lite 预先分轨。', en: 'Six sound examples with eight-track mixing and dry comparison; the audition uses pre-rendered Lite stems.' },
+      media: ''
+    },
+    {
+      date: '2026-12-23',
+      title: { zh: '新增 NOT YET / 未 页面', en: 'NOT YET: works and studies in development' },
+      brief: {
+        zh: '新增未完成作品与研究页，收录六项已有原型或软件、四项构想与研究。',
+        en: 'A new page presents six prototypes or software projects and four proposals and studies.'
+      },
+      media: ''
+    },
+    {
       date: '2026-12-21',
       title: {
         zh: '卡片音效先从线上撤下归档，站点恢复无声',

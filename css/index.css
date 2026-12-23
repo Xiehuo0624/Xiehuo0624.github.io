@@ -77,6 +77,15 @@ body{
   border:none;outline:none;
 }
 
+/* 3U68HP：只在首页封面裁切层稍微放大，裁掉上方多余白边；展签仍可溢出，
+   画廊直接使用完整原构图而不应用此规则。 */
+.card-image-frame--3u68hp{
+  position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;
+}
+.card-image-frame--3u68hp .card-image{
+  object-position:50% 80%;transform:scale(1.10);transform-origin:50% 85%;
+}
+
 /* The JustType Study：把模块合成器机箱的垂直中心对齐到卡片中心 */
 .card-image--justtype{
   object-position:50% 72.5%;

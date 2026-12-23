@@ -16,6 +16,7 @@ App.INDEX_I18N = {
   about:       { zh:'[+] 简介与联系',                    en:'[+] About & Contact' },
   changelog:   { zh:'[>] 进程日志',                      en:'[>] Changelog' },
   allWorks:    { zh:'[全部作品 →]',                      en:'[ALL WORKS →]' },
+  notYet:      { zh:'[未 →]',                            en:'[NOT YET →]' },
   linkEcce:    { zh:'瞧！这个人',                         en:'ECCE HOMO' },
   linkRiverrun:{ zh:'riverrun',                                     en:'riverrun' },
   linkSpectral:{ zh:'SPECTRAL DISSECTOR',                  en:'SPECTRAL DISSECTOR' },
@@ -26,6 +27,7 @@ App.INDEX_I18N = {
   cardEcce:    { zh:'瞧！这个人',                         en:'ECCE HOMO' },
   cardWwbh:    { zh:'我们将会曾经在这里',                 en:'WE WILL HAVE BEEN HERE' },
   cardJustType:{ zh:'The JustType Study',                 en:'The JustType Study' },
+  card3u68hp:  { zh:'3U68HP', en:'3U68HP' },
   card6u104hp: { zh:'6U104HP',                             en:'6U104HP' },
 
   /* ===== 悬停展签的事实行（2026-10-09 加）=====
@@ -43,5 +45,6 @@ App.INDEX_I18N = {
   labelEcce:    { zh:'2024 · 半即兴的声音剧场，两位表演者',                  en:'2024 · A semi-improvised sound theatre piece for two performers' },
   /* wwhbh 的形态在信息栏里是一整句（中 39 字 / 英 113 词），展签只留前半句（作者 2026-10-09 定） */
   labelWwbh:    { zh:'2024 · 麦克风—扬声器回授的声音概念',                  en:'2024 · A microphone–loudspeaker feedback concept' },
+  label3u68hp:  { zh:'2026 · 铝合金 Eurorack 可背戴便携机箱', en:'2026 · Wearable aluminium Eurorack case' },
   label6u104hp: { zh:'2023–2025 · 铝合金 Eurorack 电源箱，在售产品',         en:'2023–2025 · Aluminium Eurorack power case, a product on sale' }
 };

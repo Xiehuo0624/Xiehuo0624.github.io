@@ -81,10 +81,10 @@ OUT = {
     'Bold': FONT_DIR / 'SourceHanSansSC-Bold.woff2',
 }
 # 手写模板里带主字体预载 URL 的（index.html 不预载字体，故不在其中）
-PRELOAD_TEMPLATES = ['works.html', 'about.html', 'changelog.html', '404.html', 'project-template.html']
+PRELOAD_TEMPLATES = ['works.html', 'about.html', 'changelog.html', '404.html', 'project-template.html', 'not-yet/index.html', 'not-yet/zh/index.html']
 # 以 ?v= 引用 css/base.css 的 HTML；base.css 内容一变就要同时提它的号
 BASE_CSS_REF_TEMPLATES = ['index.html', 'works.html', 'about.html', 'changelog.html', '404.html',
-                          'project-template.html']
+                          'project-template.html', 'not-yet/index.html', 'not-yet/zh/index.html']
 # 生成物脚本：版本号改完要把它们跑一遍，否则生成页里还是旧号
 PAGE_GENERATORS = ['scripts/gen-projects.mjs', 'scripts/gen-pages.mjs']
 MAIN_FONT_RE = re.compile(r'(SourceHanSansSC-(?:Regular|Bold)\.woff2)\?v=([0-9a-zA-Z]+)')
@@ -102,8 +102,8 @@ CONTENT_JS = ['js/index-i18n.js', 'js/works-i18n.js', 'js/about-i18n.js', 'js/ch
               'js/project-i18n.js', 'js/404-i18n.js', 'js/nav.js', 'js/i18n.js', 'js/changelog.js',
               # project-data.js 也要算：作品标题／副标题／简介与 related 的角色词都在这里，
               # 它们直接渲染进页面（漏掉它时「矩阵」的「阵」就掉到了系统字体 —— 实测踩到过）
-              'js/project-data.js']
-CONTENT_HTML = ['index.html', 'works.html', 'about.html', 'changelog.html', '404.html', 'project-template.html']
+              'js/project-data.js', 'js/spectral-lite-embed.js']
+CONTENT_HTML = ['index.html', 'works.html', 'about.html', 'changelog.html', '404.html', 'project-template.html', 'not-yet/index.html', 'not-yet/zh/index.html']
 
 
 def die(msg):

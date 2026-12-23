@@ -11,7 +11,7 @@
  *          简介 /about/ 与 /about/zh/  进程日志 /changelog/ 与 /changelog/zh/
  *   ② **内容**：这四页的正文原先全由 JS 注入，不跑 JS 的抓取者只看到空容器，
  *      而硬编码的占位文字还是中文（英文读者看到「关于」「作品列表」「进程日志」）。
- *      生成时把该语言的内容直接写进 HTML：简介的 8 段正文、作品列表的 8 条链接、
+ *      生成时把该语言的内容直接写进 HTML：简介的 8 段正文、作品列表的 9 条链接、
  *      导航里的站内链接（含首页那条静态作品链接行，见下）。
  *
  * 模板就是根目录那四个 HTML 本身（它们同时仍是可用的旧地址页面）：
@@ -41,8 +41,8 @@ const PAGES = [
     name: 'index', template: 'index.html', i18n: ['js/index-i18n.js', 'INDEX_I18N'],
     title: { en: 'Xiehuo — Cao Haoxuan', zh: '泻火 曹浩轩' },
     desc: {
-      en: 'Sound art, instrument design and interactive work by Cao Haoxuan (Xiehuo): eight works, from a spectral separation plugin to an electromagnetic mixer.',
-      zh: '曹浩轩（泻火）的声音作品、乐器设计与交互作品：从频谱分离插件到电磁感应混音器，共八件。'
+      en: 'Sound art, instrument design and interactive work by Cao Haoxuan (Xiehuo): nine works, from a spectral separation plugin to an electromagnetic mixer.',
+      zh: '曹浩轩（泻火）的声音作品、乐器设计与交互作品：从频谱分离插件到电磁感应混音器，共九件。'
     },
     /* index.html 自己就是英文规范地址，故只生成中文那份 */
     outputs: [{ lang: 'zh', path: 'zh/index.html' }],
@@ -233,7 +233,8 @@ function bakeCornerNav(html, c, lang) {
     `<a href="${esc(projectHref('ecce-homo', lang))}" data-i18n="linkEcce">${esc(c.linkEcce[lang])}</a>` +
     `<a href="${esc(projectHref('riverrun', lang))}" class="nav-lowercase" data-i18n="linkRiverrun">${esc(c.linkRiverrun[lang])}</a>` +
     `<a href="${esc(projectHref('spectral-dissector', lang))}" data-i18n="linkSpectral">${esc(c.linkSpectral[lang])}</a>` +
-    `<a href="${esc(pageHref('works', lang))}" class="nav-all-works" data-i18n="allWorks">${esc(c.allWorks[lang])}</a>`;
+    `<a href="${esc(pageHref('works', lang))}" class="nav-all-works" data-i18n="allWorks">${esc(c.allWorks[lang])}</a>` +
+    `<a href="${esc(pageHref('not-yet', lang))}" class="nav-not-yet" data-i18n="notYet">${esc(c.notYet[lang])}</a>`;
   const toggle = `<a href="#" id="lang-toggle" data-i18n="langToggle">${esc(c.langToggle[lang])}</a>`;
 
   /* 首页（index.html）自己写死了一份英文四角导航当骨架，故这里替换其内容而不是再插一份；
@@ -256,7 +257,7 @@ function bakeCornerNav(html, c, lang) {
   return replaceOnce(html, '</body>', wrap + '\n</body>', '生成页：插入四角导航');
 }
 
-/* 作品列表：8 条静态 <a>，爬虫因此能从这里走到每个作品页 */
+/* 作品列表：9 条静态 <a>，爬虫因此能从这里走到每个作品页 */
 function bakeWorksList(html, app, lang) {
   const items = app.projectOrder.map(id => {
     const p = app.projects[id];

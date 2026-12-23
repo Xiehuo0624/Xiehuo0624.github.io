@@ -11,11 +11,11 @@
 <script>
 /* 生成页：语言由路径写死，只保留「中文界面才预载中日韩字体」这一条性能决策。
    预载 URL 由 mainFontHref() 从 css/base.css 现读，不在这里硬编码版本号。 */
-(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=03558b20';document.head.appendChild(f);}catch(e){}})();
+(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=fb844521';document.head.appendChild(f);}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>泻火 曹浩轩</title>
-<meta name="description" content="曹浩轩（泻火）的声音作品、乐器设计与交互作品：从频谱分离插件到电磁感应混音器，共八件。">
+<meta name="description" content="曹浩轩（泻火）的声音作品、乐器设计与交互作品：从频谱分离插件到电磁感应混音器，共九件。">
 <link rel="canonical" href="https://caohaoxuan.com/zh/">
 <link rel="alternate" hreflang="en" href="https://caohaoxuan.com/">
 <link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/zh/">
@@ -23,14 +23,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="泻火 曹浩轩">
 <meta property="og:title" content="泻火 曹浩轩">
-<meta property="og:description" content="曹浩轩（泻火）的声音作品、乐器设计与交互作品：从频谱分离插件到电磁感应混音器，共八件。">
+<meta property="og:description" content="曹浩轩（泻火）的声音作品、乐器设计与交互作品：从频谱分离插件到电磁感应混音器，共九件。">
 <meta property="og:url" content="https://caohaoxuan.com/zh/">
 <meta property="og:image" content="https://caohaoxuan.com/img/spectral-dissector.webp">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <!-- 绘制前定文案的内联脚本已由生成器删除：文案在生成时按语言烤好，不需要运行时再定 -->
-<meta name="description" content="Sound art, instrument design and interactive work by Cao Haoxuan (Xiehuo): eight works, from a spectral separation plugin to an electromagnetic mixer.">
+<meta name="description" content="Sound art, instrument design and interactive work by Cao Haoxuan (Xiehuo): nine works, from a spectral separation plugin to an electromagnetic mixer.">
 <link rel="canonical" href="https://caohaoxuan.com/">
 <link rel="alternate" hreflang="en" href="https://caohaoxuan.com/">
 <link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/zh/">
@@ -38,7 +38,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Xiehuo — Cao Haoxuan">
 <meta property="og:title" content="Xiehuo — Cao Haoxuan">
-<meta property="og:description" content="Sound art, instrument design and interactive work by Cao Haoxuan (Xiehuo): eight works, from a spectral separation plugin to an electromagnetic mixer.">
+<meta property="og:description" content="Sound art, instrument design and interactive work by Cao Haoxuan (Xiehuo): nine works, from a spectral separation plugin to an electromagnetic mixer.">
 <meta property="og:url" content="https://caohaoxuan.com/">
 <meta property="og:image" content="https://caohaoxuan.com/img/spectral-dissector.webp">
 <meta property="og:locale" content="en_US">
@@ -47,9 +47,9 @@
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=60">
+<link rel="stylesheet" href="css/base.css?v=62">
 <link rel="stylesheet" href="css/nav.css?v=4">
-<link rel="stylesheet" href="css/index.css?v=8">
+<link rel="stylesheet" href="css/index.css?v=9">
 <link rel="stylesheet" href="css/intro.css?v=1">
 <!-- 首访幕布：判定必须在首次绘制前完成，否则会先闪一帧首页再被盖住。
      与 about.html 的 data-lang 前置脚本同一套做法：读不到 localStorage 就标记 data-intro；
@@ -64,10 +64,10 @@
 <script defer src="js/autospace.js"></script>
 <script defer src="js/nav.js?v=8"></script>
 <script defer src="js/prefetch.js"></script>
-<script defer src="js/project-data.js"></script>
-<script defer src="js/intro.js?v=1"></script>
+<script defer src="js/project-data.js?v=16"></script>
+<script defer src="js/intro.js?v=2"></script>
 <!-- page data + logic -->
-<script defer src="js/index-i18n.js?v=6"></script>
+<script defer src="js/index-i18n.js?v=8"></script>
 <script defer src="js/index.js?v=11"></script>
 </head>
 <body>
@@ -89,7 +89,7 @@
      此前这四角全靠 JS 注入，爬虫在首页看不到任何站内链接。 -->
 <div class="nav-top-left"><a href="about/zh/" data-i18n="about">[+] 简介与联系</a><a href="changelog/zh/" data-i18n="changelog">[&gt;] 进程日志</a></div>
 <div class="nav-top-right" id="name-easter">泻火 曹浩轩</div>
-<div class="nav-bottom-left"><a href="works/ecce-homo/zh/" data-i18n="linkEcce">瞧！这个人</a><a href="works/riverrun/zh/" class="nav-lowercase" data-i18n="linkRiverrun">riverrun</a><a href="works/spectral-dissector/zh/" data-i18n="linkSpectral">SPECTRAL DISSECTOR</a><a href="works/zh/" class="nav-all-works" data-i18n="allWorks">[全部作品 →]</a></div>
+<div class="nav-bottom-left"><a href="works/ecce-homo/zh/" data-i18n="linkEcce">瞧！这个人</a><a href="works/riverrun/zh/" class="nav-lowercase" data-i18n="linkRiverrun">riverrun</a><a href="works/spectral-dissector/zh/" data-i18n="linkSpectral">SPECTRAL DISSECTOR</a><a href="works/zh/" class="nav-all-works" data-i18n="allWorks">[全部作品 →]</a><a href="not-yet/zh/" class="nav-not-yet" data-i18n="notYet">[未 →]</a></div>
 <div class="nav-bottom-right"><a href="#" id="lang-toggle" data-i18n="langToggle">[en] English</a></div>
 
 <!-- DOM order: firstChild = bottom of stack, lastChild = visual top -->
@@ -174,6 +174,16 @@
         <span class="card-label-facts" data-i18n="labelWwbh">2024 · 麦克风—扬声器回授的声音概念</span>
       </div>
       <img class="card-image" src="img/wwhbh.webp" alt="We Will Have Been Here" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+  <div class="card" data-project="3u68hp" data-href="project-template.html?project=3u68hp">
+    <div class="card-inner">
+      <div class="card-fallback" data-i18n="card3u68hp">3U68HP</div>
+      <div class="card-label" aria-hidden="true">
+        <span class="card-label-title" data-i18n="card3u68hp">3U68HP</span>
+        <span class="card-label-facts" data-i18n="label3u68hp">2026 · 铝合金 Eurorack 可背戴便携机箱</span>
+      </div>
+      <div class="card-image-frame--3u68hp"><img class="card-image" src="img/3u68hp.webp" alt="3U68HP" decoding="async" fetchpriority="high"></div>
     </div>
   </div>
   <div class="card" data-project="6u104hp" data-href="project-template.html?project=6u104hp">

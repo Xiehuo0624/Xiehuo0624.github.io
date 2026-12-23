@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 作品页改造的实测验证：headless Chrome + CDP。
- * 覆盖：16 个生成页的结构/元信息/媒体/正文、旧地址、语言切换（作品页原地换语言、
+ * 覆盖：18 个生成页的结构/元信息/媒体/正文、旧地址、语言切换（作品页原地换语言、
  *       站内页仍跳转）、深色模式计算值、首页卡片与作品列表链接、404 页、Gallery Lightbox、字体 URL 一致性、
  *       Esc 返回（子页面 → 首页、首页不响应、Lightbox 优先、旧地址与 404 的落点）、
  *       wwhbh 墨层锚定、移动端正文行高（390×844 下 28px／桌面 33.6px），
@@ -236,6 +236,7 @@ function checkTrue(name, got) { check(name, !!got, true); }
 /* ---------- 期望表（与 js/project-data.js 同源，人工核对一遍） ---------- */
 const P = [
   { id: '6u104hp',            layout: 'gallery', zh: '6U104HP',            en: '6U104HP',            media: 'gallery', n: 21 },
+  { id: '3u68hp',             layout: 'gallery', zh: '3U68HP',             en: '3U68HP',             media: 'gallery', n: 4 },
   /* 2026-10-09：just-type 补了 2026.10.04 Cedar Land 的海报与两张现场照（走 ecce 的现场网格），
      故从 img+audio 改为 img+audio+live，n = 3（断言里 imgs 为 n + 1，另加顶部那张 still）。 */
   { id: 'the-just-type-study', layout: 'ecce',    zh: 'The JustType Study', en: 'The JustType Study', media: 'img+audio+live', n: 3 },
@@ -252,7 +253,7 @@ const P = [
   { id: 'wwhbh',              layout: 'wwhbh',   zh: '我们将会曾经在这里',   en: 'WE WILL HAVE BEEN HERE', media: 'live', n: 6 }
 ];
 
-console.log('=== 一、16 个生成页 ===');
+console.log('=== 一、18 个生成页 ===');
 for (const p of P) {
   for (const lang of ['en', 'zh']) {
     const dir = lang === 'zh' ? 'zh/' : '';
@@ -533,7 +534,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
     search: location.search
   })`);
   check('旧链接 /?lang=zh 跳到 /zh/', info.landedAt, '/zh/');
-  check('8 张卡片都带 data-project', info.withProject, info.cards);
+  check('9 张卡片都带 data-project', info.withProject, info.cards);
   check('中文界面 riverrun 地址', info.hrefRiverrun, 'works/riverrun/zh/');
   check('强制英文 riverrun 地址', info.hrefEn, 'works/riverrun/');
   checkTrue('导航作品链接指向目录式地址', info.navLinks.slice(0,3).every(h => /^works\//.test(h)));
@@ -544,7 +545,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
 {
   const v = await visit('/works.html?lang=zh');
   const hrefs = await v.evaluate('[...document.querySelectorAll(".works-item")].map(a=>a.getAttribute("href"))');
-  check('作品列表 8 条', hrefs.length, 8);
+  check('作品列表 9 条', hrefs.length, 9);
   checkTrue('作品列表链接全部目录式且带 zh', hrefs.every(h => /^works\/[^/]+\/zh\/$/.test(h)));
   await v.close();
 }
@@ -563,7 +564,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
    于是切一次语言卡片就重排一次。现在顺序存在 sessionStorage 里，同一标签页内复用。
    这里必须在**同一个 tab** 里从 / 导航到 /zh/ —— 换一个 visit() 就是另一个浏览器上下文，
    sessionStorage 天然是空的，那条断言就永远「通过」且什么也没验到。
-   存的是 8 张卡片 data-project 的排列；两侧 id 集合相同是前提，否则「顺序不变」无意义。 */
+   存的是 9 张卡片 data-project 的排列；两侧 id 集合相同是前提，否则「顺序不变」无意义。 */
 {
   const orderOf = `[...document.querySelectorAll('#stack .card')].map(c => c.dataset.project)`;
   const v = await visit('/index.html', { waitMs: 1200 });
@@ -571,8 +572,8 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
     order: ${orderOf},
     stored: sessionStorage.getItem('indexCardOrder')
   }))()`);
-  checkTrue('首次进入首页：8 张卡片顺序已写进 sessionStorage',
-    first.stored && JSON.parse(first.stored).length === 8);
+  checkTrue('首次进入首页：9 张卡片顺序已写进 sessionStorage',
+    first.stored && JSON.parse(first.stored).length === 9);
   check('存下来的就是当前 DOM 顺序（读的与用的一致）', JSON.parse(first.stored || '[]'), first.order);
 
   await v.raw('Page.navigate', { url: BASE + '/zh/' });
@@ -587,7 +588,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
   check('切到中文：sessionStorage 里的顺序没被重写', second.stored, first.stored);
 
   /* 反向：清掉存储 = 假装新开一个标签页，顺序必须重新随机并重新落盘。
-     8 张卡片随机排列恰好等于旧顺序的概率是 1/40320，不设这个前提的话
+     9 张卡片随机排列恰好等于旧顺序的概率是 1/362880，不设这个前提的话
      「新标签页顺序不一样」这一条会以 0.0025% 的概率假失败。 */
   await v.evaluate(`sessionStorage.removeItem('indexCardOrder')`);
   await v.raw('Page.navigate', { url: BASE + '/' });
@@ -628,11 +629,12 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
       }).sort()
     };
   })()`);
-  check('8 张卡片各带视觉层 .card-inner（命中盒与抬升层分开）', info.inners, 8);
-  check('8 张卡片各带一层展签', info.labels, 8);
-  check('#stack 仍只有 8 个子元素（展签不能进洗牌与翻牌用的 children）', info.children, info.cards);
-  check('展签没有被放到 #stack 之下（会多出第 9 个「卡片」）', info.outerLabels, 0);
+  check('9 张卡片各带视觉层 .card-inner（命中盒与抬升层分开）', info.inners, 9);
+  check('9 张卡片各带一层展签', info.labels, 9);
+  check('#stack 仍只有 9 个子元素（展签不能进洗牌与翻牌用的 children）', info.children, info.cards);
+  check('展签没有被放到 #stack 之下（会多出第 10 个「卡片」）', info.outerLabels, 0);
   check('展签两行的 i18n 键逐张对应', info.keys, [
+    '3u68hp=card3u68hp/label3u68hp',
     '6u104hp=card6u104hp/label6u104hp',
     'ecce-homo=cardEcce/labelEcce',
     'edgedgedge=cardEdgedgedge/labelEdgedgedge',
@@ -755,9 +757,9 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
              order: k.map(c => c.dataset.project) };
   })()`);
   check('点击下层卡片 → 它成为顶层', after.top, t.id);
-  check('置顶后 z-index = 8', after.z, '8');
+  check('置顶后 z-index = 9', after.z, '9');
   check('置顶后回到栈中心（transform 归零）', after.transform, 'translate(0px, 0px)');
-  check('其余 7 张相对顺序逐字不变', after.order.filter(x => x !== t.id), t.order.filter(x => x !== t.id));
+  check('其余 8 张相对顺序逐字不变', after.order.filter(x => x !== t.id), t.order.filter(x => x !== t.id));
   await v.close();
 }
 {
@@ -863,7 +865,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
 /* ---------- 四之五、作品页返回栏烤进静态 HTML（无 JS 也看得到，2026-10-09 加）----------
    此前返回栏只由 js/project.js 在运行时插入，于是不跑 JS 的作品页**一个站内链接都没有**
    （实测 links=0，正文文字倒是在）。现在由 scripts/gen-projects.mjs 与站内页同一套烤法写进
-   16 个生成页；运行时 renderBackNav() 见到 .back 已存在就不再创建，只按来路升级目标。 */
+   18 个生成页；运行时 renderBackNav() 见到 .back 已存在就不再创建，只按来路升级目标。 */
 {
   const L = [['en', './', 'BACK'], ['zh', './zh/', '返回']];
   const bad = [];
@@ -880,7 +882,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
       }
     }
   }
-  check('16 个作品页各含恰好一处烤好的返回栏', bars, 16);
+  check('18 个作品页各含恰好一处烤好的返回栏', bars, 18);
   check('16 页的返回栏 href 与文案逐页正确（./ 与 ./zh/）', bad, []);
 
   /* 不跑 JS：返回 + 语言切换两个链接都得在（此前是 0 个）。
@@ -915,7 +917,7 @@ console.log('=== 五、/works/ 转发与 404 页 ===');
   /* /works/ 曾经是转发到 /works.html 的薄壳，现在**它自己就是作品列表页**（英文规范地址） */
   const v = await visit('/works/', { waitMs: 800 });
   const info = await v.evaluate(`({ path: location.pathname, items: document.querySelectorAll('.works-item').length, lang: document.documentElement.dataset.lang })`);
-  check('/works/ 是作品列表页本身', [info.path, info.items, info.lang], ['/works/', 8, 'en']);
+  check('/works/ 是作品列表页本身', [info.path, info.items, info.lang], ['/works/', 9, 'en']);
   await v.close();
 }
 {
@@ -1078,14 +1080,15 @@ console.log('=== 八、生成页按布局挂脚本 ===');
   const NEED = {
     'riverrun':            ['js/mixer-riverrun.js'],
     'wwhbh':               ['js/ink-wwhbh.js', 'js/audio-wwhbh.js'],
-    'spectral-dissector':  [],
+    'spectral-dissector':  ['js/spectral-lite-embed.js'],
+    '3u68hp':              [],
     '6u104hp':             [],
     'edgedgedge':          [],
     'ecce-homo':           [],
     'the-induction-mixer': ['js/mixer-riverrun.js'],
     'the-just-type-study': []
   };
-  const ALL = ['js/ink-wwhbh.js', 'js/audio-wwhbh.js', 'js/mixer-riverrun.js'];
+  const ALL = ['js/ink-wwhbh.js', 'js/audio-wwhbh.js', 'js/mixer-riverrun.js', 'js/spectral-lite-embed.js'];
   for (const [id, need] of Object.entries(NEED)) {
     for (const lang of ['en', 'zh']) {
       const path = `/works/${id}/${lang === 'zh' ? 'zh/' : ''}`;
@@ -1103,19 +1106,22 @@ console.log('=== 九、站内页目录式地址：关掉 JS 后内容仍在（�
 {
   const CASES = [
     ['/zh/',              { h1: null,      links: 8,  text: '作品' }],
-    ['/works/',           { h1: 'WORKS',   items: 8,  text: '6U104HP' }],
-    ['/works/zh/',        { h1: '作品列表', items: 8,  text: '6U104HP' }],
+    ['/works/',           { h1: 'WORKS',   items: 9,  text: '6U104HP' }],
+    ['/works/zh/',        { h1: '作品列表', items: 9,  text: '6U104HP' }],
     ['/about/',           { h1: 'ABOUT',   paras: 5,  text: 'Cao Haoxuan' }],
     ['/about/zh/',        { h1: '关于',     paras: 5,  text: '曹浩轩' }],
     /* 日志正文刻意不烤（见 scripts/gen-pages.mjs）：无 JS 时只有烤好的标题与导航 */
     ['/changelog/',       { h1: 'CHANGELOG', text: 'CHANGELOG', minLinks: 2 }],
-    ['/changelog/zh/',    { h1: '进程日志',  text: '进程日志', minLinks: 2 }]
+    ['/changelog/zh/',    { h1: '进程日志',  text: '进程日志', minLinks: 2 }],
+    ['/not-yet/', { h1: 'NOT YET', entries: 10, text: 'WEIQI BOARD' }],
+    ['/not-yet/zh/', { h1: '未', entries: 10, text: '围棋棋盘' }]
   ];
   for (const [path, want] of CASES) {
     const v = await visit(path, { noJs: true, waitMs: 600 });
     const info = await v.evaluate(`({
       h1: (document.querySelector('h1,h2')||{}).textContent || null,
       items: document.querySelectorAll('.works-item').length,
+      entries: document.querySelectorAll('.ny-entry').length,
       paras: document.querySelectorAll('.bio > p').length,
       archiveParas: document.querySelectorAll('.bio-archive p').length,
       archiveOpen: !!document.querySelector('.bio-archive[open]'),
@@ -1129,6 +1135,7 @@ console.log('=== 九、站内页目录式地址：关掉 JS 后内容仍在（�
     check(`${path} data-lang-fixed`, info.fixed, true);
     if (want.h1) checkTrue(`${path} 无 JS 也有标题「${want.h1}」`, (info.h1 || '').includes(want.h1));
     if (want.items) check(`${path} 无 JS 也有 ${want.items} 条作品链接`, info.items, want.items);
+    if (want.entries) check(`${path} 无 JS 也有 ${want.entries} 条研究项目`, info.entries, want.entries);
     if (want.paras) check(`${path} 无 JS 也有 ${want.paras} 段正文`, info.paras, want.paras);
     checkTrue(`${path} 无 JS 也有站内链接`, info.links >= (want.minLinks || 3));
     /* About 页页末的作品列表链接必须按语言烤对：英文 works/、中文 works/zh/；
@@ -1156,7 +1163,7 @@ console.log('=== 十、爬取路径与旧地址声明 ===');
   /* 跟着链接走：首页 → 作品列表 → 作品页 */
   const w = await visit('/works/', { noJs: true, waitMs: 600 });
   const wLinks = await w.evaluate(`[...document.querySelectorAll('.works-item')].map(a => a.getAttribute('href'))`);
-  check('作品列表 8 条且指向目录式地址', wLinks.length, 8);
+  check('作品列表 9 条且指向目录式地址', wLinks.length, 9);
   checkTrue('作品列表链接形如 works/<id>/', wLinks.every(h => /^works\/[^/]+\/$/.test(h)));
   await w.close();
 
@@ -1181,7 +1188,7 @@ console.log('=== 十、爬取路径与旧地址声明 ===');
      标记，被 scripts/gen-pages.mjs 原样抄进生成页，于是 6 个规范地址对搜索引擎自报
      「别收录我」，与 sitemap.xml、与上面那些 canonical 指向的地址直接冲突。
      2026-09-22 上线，2026-10-10 才发现（894 项断言全绿）。这一条补的就是漏掉的那一格。 */
-  for (const path of ['/', '/zh/', '/works/', '/works/zh/', '/about/', '/about/zh/', '/changelog/', '/changelog/zh/']) {
+  for (const path of ['/', '/zh/', '/works/', '/works/zh/', '/about/', '/about/zh/', '/changelog/', '/changelog/zh/', '/not-yet/', '/not-yet/zh/']) {
     const v = await visit(path);
     const robots = await v.evaluate(`(document.querySelector('meta[name=robots]')||{}).content || null`);
     check(`${path} 规范地址不得带 noindex`, robots, null);
@@ -1315,7 +1322,7 @@ console.log('=== 十二、字体 URL 一致性（必须与 css/base.css 逐字�
                  'project-template.html', 'scripts/gen-pages.mjs', 'scripts/gen-projects.mjs'];
   const walkHtml = d => readdirSync(d, { withFileTypes: true }).flatMap(e =>
     e.isDirectory() ? walkHtml(join(d, e.name)) : (e.name.endsWith('.html') ? [join(d, e.name)] : []));
-  for (const sub of ['works', 'zh', 'about', 'changelog']) {
+  for (const sub of ['works', 'zh', 'about', 'changelog', 'not-yet']) {
     const abs = join(ROOT, sub);
     if (existsSync(abs)) files.push(...walkHtml(abs).map(f => relative(ROOT, f)));
   }
@@ -1344,7 +1351,7 @@ console.log('=== 十二、字体 URL 一致性（必须与 css/base.css 逐字�
      也不失败，只是顺手抹平（2026-09-23 实测撞上：起点是 v10 与 v11 混用，直到那次重切才归一）。
      漂着的后果与字体 URL 分叉同类 —— 六份 HTML 里有两份指向不同的 base.css 缓存键。 */
   const cssVer = ['index.html', 'works.html', 'about.html', 'changelog.html', '404.html',
-                  'project-template.html'].map(f => {
+                  'project-template.html', 'not-yet/index.html', 'not-yet/zh/index.html'].map(f => {
     const m = readFileSync(join(ROOT, f), 'utf8').match(/base\.css\?v=(\d+)/);
     return [f, m ? m[1] : null];
   });
@@ -1727,7 +1734,7 @@ console.log('=== 十六、移动端正文行高：手机 2.0（28px）、桌面�
    信息栏里是一整句，例如 wwhbh），没法机器比对；**年份可以**，而年份正是最容易漂的那项
    （作品页改了创作年份、首页展签不会自己跟着变）。这里逐件拆出两边的年份串比一遍。
    静态读文件即可，不需要浏览器 —— 放在最后，与第十二节同一路数。 */
-console.log('=== 十七、首页展签：8 张逐张对应，年份与 data/<id>/*.html 逐字一致 ===');
+console.log('=== 十七、首页展签：9 张逐张对应，年份与 data/<id>/*.html 逐字一致 ===');
 {
   const idx = readFileSync(join(ROOT, 'index.html'), 'utf8');
   const i18n = readFileSync(join(ROOT, 'js', 'index-i18n.js'), 'utf8');
@@ -1742,11 +1749,11 @@ console.log('=== 十七、首页展签：8 张逐张对应，年份与 data/<id>
     fallback:  (ch.match(/card-fallback" data-i18n="([A-Za-z0-9_]+)"/) || [])[1] || null
   }));
 
-  check('解析到 8 张卡片', cards.length, 8);
-  check('每张卡片都带展签的两个键', cards.filter(c => c.titleKey && c.factsKey).length, 8);
+  check('解析到 9 张卡片', cards.length, 9);
+  check('每张卡片都带展签的两个键', cards.filter(c => c.titleKey && c.factsKey).length, 9);
   check('展签标题行与卡片兜底文字共用同一个键（不另抄一份文案）',
-    cards.filter(c => c.titleKey === c.fallback).length, 8);
-  check('8 个展签事实键互不重复', new Set(cards.map(c => c.factsKey)).size, 8);
+    cards.filter(c => c.titleKey === c.fallback).length, 9);
+  check('9 个展签事实键互不重复', new Set(cards.map(c => c.factsKey)).size, 9);
 
   /* 信息栏第一行是「创作年份／Year」，第二行是「形态／Type」（STYLEGUIDE §7 的固定八行顺序） */
   const metaYear = (id, lang) => {
@@ -1769,8 +1776,8 @@ console.log('=== 十七、首页展签：8 张逐张对应，年份与 data/<id>
       if (!want || want !== got) bad.push(`${c.id} ${lang}: 展签「${got}」≠ 信息栏「${want}」`);
     }
   }
-  check('8 件 × 中英 = 16 处年份都能解析出来', pairs, 16);
-  check('16 处年份与作品页信息栏逐字一致', bad, []);
+  check('9 件 × 中英 = 18 处年份都能解析出来', pairs, 18);
+  check('18 处年份与作品页信息栏逐字一致', bad, []);
 }
 
 /* ---------- 十八、iOS 混音器：系统手势吞掉 pointerup 后不留残留麦克风（2026-11-24） ----------
@@ -1923,7 +1930,7 @@ console.log('=== 二十、卡片音效已归档：首页与作品页都没有音
     }))()`);
     check('首页不加载任何卡片音效脚本', info.script, false);
     check('首页没有 [♪] 开关', info.toggle, false);
-    check('首页 8 张卡片都还在（含 card-inner 抬升层）', info.liftInner, 8);
+    check('首页 9 张卡片都还在（含 card-inner 抬升层）', info.liftInner, 9);
     check('首页没有 App.CardSound / CardSoundEntry', info.api, 'undefined');
     check('首页没有 cardEntrySound 标记', info.flag, null);
     check('首页没有 /audio/cards/ 请求', v.net.all.filter(x => /\/audio\/cards\//.test(x)), []);

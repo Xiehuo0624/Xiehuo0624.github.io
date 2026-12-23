@@ -7,8 +7,8 @@ App.NOTFOUND_I18N = {
      真正需要翻译的是下面那句解释与两个出口。 */
   title: { zh:'404', en:'404' },
   lead:  {
-    zh: '这个地址上没有页面。可能是链接拼错了，也可能它已经被移走 —— 站内还有八个作品在。',
-    en: 'Nothing lives at this address. The link may be mistyped, or the page may have moved — the eight works are still here.'
+    zh: '这个地址上没有页面。可能是链接拼错了，也可能它已经被移走 —— 站内还有九个作品在。',
+    en: 'Nothing lives at this address. The link may be mistyped, or the page may have moved — the nine works are still here.'
   },
   home:  { zh:'[<- 返回首页]',   en:'[<- HOME]' },
   works: { zh:'[全部作品 →]',    en:'[ALL WORKS →]' }

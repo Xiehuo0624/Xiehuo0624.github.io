@@ -401,6 +401,11 @@ function renderPage({ template, app, origin, id, lang, common }) {
   /* ③c 只留当前布局用得上的脚本 */
   html = pruneScripts(html, p.layout, where);
 
+  /* Spectral Dissector has one click-to-play audition component; do not load it elsewhere. */
+  if (id === 'spectral-dissector') {
+    html = replaceOnce(html, '<!-- page data + logic', '<script defer src="js/spectral-lite-embed.js"></script>\n<!-- page data + logic', where + '：试听组件');
+  }
+
   /* ④ 标题与元信息 */
   const canonical = `${origin}/works/${id}/${LANG_DIR[lang]}`;
   const alt = l => `${origin}/works/${id}/${LANG_DIR[l]}`;
@@ -526,7 +531,8 @@ function renderSitemap(app, origin) {
     { en: '/', zh: '/zh/' },
     { en: '/works/', zh: '/works/zh/' },
     { en: '/about/', zh: '/about/zh/' },
-    { en: '/changelog/', zh: '/changelog/zh/' }
+    { en: '/changelog/', zh: '/changelog/zh/' },
+    { en: '/not-yet/', zh: '/not-yet/zh/' }
   ];
   for (const page of staticPages) {
     for (const loc of [page.en, page.zh]) {

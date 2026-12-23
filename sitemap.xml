@@ -43,6 +43,16 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/changelog/zh/"/>
   </url>
   <url>
+    <loc>https://caohaoxuan.com/not-yet/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://caohaoxuan.com/not-yet/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/not-yet/zh/"/>
+  </url>
+  <url>
+    <loc>https://caohaoxuan.com/not-yet/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://caohaoxuan.com/not-yet/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/not-yet/zh/"/>
+  </url>
+  <url>
     <loc>https://caohaoxuan.com/works/the-induction-mixer/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://caohaoxuan.com/works/the-induction-mixer/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/works/the-induction-mixer/zh/"/>
@@ -125,6 +135,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://caohaoxuan.com/works/ecce-homo/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/works/ecce-homo/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://caohaoxuan.com/works/ecce-homo/"/>
+  </url>
+  <url>
+    <loc>https://caohaoxuan.com/works/3u68hp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://caohaoxuan.com/works/3u68hp/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/works/3u68hp/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://caohaoxuan.com/works/3u68hp/"/>
+  </url>
+  <url>
+    <loc>https://caohaoxuan.com/works/3u68hp/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://caohaoxuan.com/works/3u68hp/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/works/3u68hp/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://caohaoxuan.com/works/3u68hp/"/>
   </url>
   <url>
     <loc>https://caohaoxuan.com/works/6u104hp/</loc>

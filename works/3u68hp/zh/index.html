@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- 本文件由 scripts/gen-projects.mjs 生成，请勿手改。
+     改动 project-template.html、js/project-data.js 或 data/<id>/<lang>.html 之后
+     重新运行 `node scripts/gen-projects.mjs`；手改会在下次生成时被覆盖。 -->
+<html lang="zh" data-lang="zh" data-lang-fixed data-project="3u68hp" data-layout="gallery">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<script>
+/* 生成页：语言由路径写死，只保留两条性能决策；原文的 ?lang= > localStorage 解析必须去掉
+   —— 让 localStorage 覆盖路径语言，就会出现「打开 /works/x/ 却是中文」这种自相矛盾的页面。
+
+   ① 中文界面才预载中日韩字体；
+   ② 英文界面下，语言按钮一旦有「要切过去」的意图就提前取。
+      切语言在作品页是**原地换语言**（见 js/i18n.js 的 _inPlace）：不跳转，也就没有新文档的
+      <head> 去发预载，浏览器要到中文文案换上去那一刻才发现需要这份字体。
+      只认真实交互（按下／聚焦），**不认掠过** —— 鼠标划过去不该让英文读者白付这 245KB。
+
+   预载 URL 必须与 css/base.css 里 @font-face 的 URL 逐字相同（含 ?v=）：
+   HTTP 缓存键含查询串，少一个 ?v= 就是两个条目，预载下的那份 @font-face 用不上，
+   同一份字体白下一遍（实测中文作品页 809.5KB → 补齐后 541.8KB）。
+   版本号**不再在这里硬编码**，由 mainFontHref() 从 base.css 现读 —— 见那个函数的注释。 */
+(function(){try{var fired=false;
+function pre(){if(fired)return;fired=true;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=fb844521';document.head.appendChild(f);}
+if(document.documentElement.dataset.lang==='zh'){pre();return;}
+document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest('#lang-toggle'))pre();},true);
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.id==='lang-toggle')pre();},true);
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- 生成页不继承模板的 noindex：生成页就是规范地址，必须可被索引 -->
+<!-- 标签页标题只写作品名（站内惯例，窄标签栏也不截断）；说明性的一整句放在
+     description 与 og:description 里 —— 预览卡片本来就是「标题 + 说明行」两行结构，
+     拼进标题既会与说明行重复，英文那半还会被截断（最长 133 字符）。 -->
+<title>3U68HP</title>
+<meta name="description" content="与Ciiyte共同设计的3U 68HP可背戴Eurorack便携机箱">
+<link rel="canonical" href="https://caohaoxuan.com/works/3u68hp/zh/">
+<link rel="alternate" hreflang="en" href="https://caohaoxuan.com/works/3u68hp/">
+<link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/works/3u68hp/zh/">
+<link rel="alternate" hreflang="x-default" href="https://caohaoxuan.com/works/3u68hp/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="泻火 曹浩轩">
+<meta property="og:title" content="3U68HP">
+<meta property="og:description" content="与Ciiyte共同设计的3U 68HP可背戴Eurorack便携机箱">
+<meta property="og:url" content="https://caohaoxuan.com/works/3u68hp/zh/">
+<meta property="og:image" content="https://caohaoxuan.com/img/3u68hp.webp">
+<meta property="og:image:alt" content="3U68HP">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
+<link rel="stylesheet" href="css/base.css?v=62">
+<link rel="stylesheet" href="css/nav.css?v=4">
+<link rel="stylesheet" href="css/project.css?v=27">
+<!-- 中日韩字体只在中文界面才需要（英文全站走 PlainZero / DejaVu Sans Mono，
+     用不到 SourceHanSansSC）。它的 Regular + Bold 合计 599KB，无条件 preload
+     等于让每个英文读者白等半兆字节，所以改由上面的内联脚本按语言条件注入。
+     不带 fetchpriority=high：相当于排队等下载，不跟 CSS / 首屏图片抢带宽。 -->
+<!-- 渲染关键：与模板共用同一套同步加载策略（见 project-template.html 的说明）。
+     生成页的布局与标题已写在 HTML 里，同步加载不再是首屏正确性的前提；
+     保持同步只为避免两份加载策略各自漂移。 -->
+<script src="js/app.js"></script>
+<script src="js/project-data.js?v=16"></script>
+<!-- core（defer：并行下载、按序执行、不阻塞渲染） -->
+<script defer src="js/i18n.js?v=8"></script>
+<script defer src="js/autospace.js"></script>
+<script defer src="js/nav.js?v=8"></script>
+<script defer src="js/prefetch.js"></script>
+<!-- page data + logic（js/ink-wwhbh.js、js/audio-wwhbh.js、js/mixer-riverrun.js 只在 wwhbh / mixer 布局用到，本页已由
+     生成器剪掉，见 scripts/gen-projects.mjs） -->
+<script defer src="js/project-i18n.js?v=7"></script>
+<script defer src="js/project.js?v=23"></script>
+</head>
+<body>
+
+<div class="back" data-baked="1"><a href="./zh/" data-i18n="back">[&lt;- 返回]</a><a href="#" id="lang-toggle" data-i18n="langToggle">[en] English</a></div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- gallery: text on top, grouped image grids below（原先是一条横滑胶片条，
+     改为「段 → 组 → 网格」后 21 张一屏看得到全貌；结构与样式见 css/project.css
+     的 GALLERY layout 一节，渲染见 js/project.js 的 gallery 分支） -->
+<div class="gallery-panel" id="layout-gallery">
+  <div class="gallery-body">
+    <h2 id="gallery-title">3U68HP<span class="work-sub">与Ciiyte共同设计的3U 68HP可背戴Eurorack便携机箱</span></h2>
+    <p id="gallery-desc" data-desc-lang="zh"><span class="work-meta">
+<span class="work-meta-k">创作年份</span><span class="work-meta-v">2026</span>
+<span class="work-meta-k">形态</span><span class="work-meta-v">MINIAUDIO LiteBox 系列铝合金 Eurorack 便携机箱</span>
+<span class="work-meta-k">规格</span><span class="work-meta-v">3U 68HP；深 48.8 mm；1.2 mm 铝板；USB-C PD 供电；内置 ±12 V / +5 V 电源；两组无源 Mult；音频输入、输出及耳机接口；两侧背带扣</span>
+<span class="work-meta-k">分工</span><span class="work-meta-v">与 Ciiyte（蔡易通）共同设计；摄影：Ciiyte</span>
+<span class="work-meta-k">公开记录</span><span class="work-meta-v">交流方式·北京模块节 2026（北京 798 艺术区，2026.10.23–25）；Sonicstate 现场采访</span>
+<span class="work-meta-k">状态</span><span class="work-meta-v">2026 年定型并进入量产</span>
+</span>
+<span class="work-sec">作品简介</span>
+3U68HP 是 MINIAUDIO LiteBox 系列的首款量产机箱。我们将模块系统的供电、信号分配、音频输入输出与耳机接口集中在顶部功能条，腾出完整的 3U 模块空间。薄铝合金外壳两侧设有吉他背带扣，可以像一件乐器一样携带。
+
+<br><br>
+<span class="work-sec">作品动机</span>
+常见的 Eurorack 机箱以桌面使用为前提。便携机箱则必须同时兼顾重量和内部空间：底板过浅，较深的模块和排线就难以安装。我们参考 4ms Pod60 和 Pod64X 的不同深度，在轻薄与模块兼容性之间选择 48.8 mm 的箱体深度。希望机箱不再是一件需要另行装箱运输的设备，而成为可以背在身上的模块系统。
+
+<br><br>
+<span class="work-sec">设计与技术</span>
+这台机箱延续了我们在 <a class="work-link" href="https://caohaoxuan.com/works/6u104hp/zh/" target="_blank" rel="noopener">6U104HP</a> 中将接口独立于模块区的思路，将原先上下分布的功能条收拢为单独的顶部接口。内部电源从 USB-C PD 输入转换为模块系统所需的 +12 V、−12 V 和 +5 V，由三只指示灯显示各路电压。顶部信号接口采用无源连接。
+
+<br><br>
+48.8 mm 的有限深度也让排线成为结构设计的一部分。我们考虑根据模块插座的位置和方向选择不同走线，尽量减少排线与模块之间的干涉。
+
+<br><br>
+<span class="work-sec">我的工作</span>
+与蔡易通共同设计这台机箱。四张产品照片由蔡易通拍摄。
+
+<br><br>
+<span class="work-sec">公开记录</span>
+2026 年 10 月，我们在北京 798 艺术区的交流方式·北京模块节展示这台机箱。Sonicstate 的现场采访《Wear Your Eurorack Case: Mini Audio - Beijing Modular 26》于 2026.10.26 发布。<a class="work-link" href="https://www.youtube.com/watch?v=uHoAVTXm7N8" target="_blank" rel="noopener">采访视频</a> · <a class="work-link" href="https://sonicstate.com/news/2026/10/26/beijing-26-mini-audio-portable-68hp" target="_blank" rel="noopener">报道</a>。
+</p>
+  </div>
+  <div class="gallery-sections" id="gallery-sections">
+    <!-- sections / groups / images inserted dynamically -->
+  </div>
+</div>
+
+<!-- 末尾那段「读 ?project= 定布局」的同步脚本已由生成器删除：
+     语言、作品、布局写在 <html> 上，标题、副标题、正文都在生成时填好，
+     首帧即成品，不依赖任何脚本。未使用的布局面板同时被剪掉。 -->
+
+</body>
+</html>

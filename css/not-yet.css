@@ -1,0 +1,82 @@
+/* ===== NOT YET PAGE =====
+   一条「账本」式的内页：编号挂在左侧栏外，标题、状态、正文逐条排在右栏。
+   尺寸全部对齐 STYLEGUIDE §4（About 页）的既有口径 —— 640px 正文宽、22px h1、
+   3px 硬边、13px/1.9 正文 —— 只是把「段落」换成了「带状态的条目」。
+   颜色一律走 css/base.css 的语义变量，深色模式自动成立。 */
+
+.not-yet-page{max-width:640px;margin:0 auto;padding:80px 24px 48px}
+
+.ny-head h1{
+  font-size:22px;letter-spacing:3px;text-transform:uppercase;
+  border-bottom:3px solid var(--rule);padding-bottom:12px;margin-bottom:20px;line-height:1;
+}
+
+/* 页首那句话：左侧 2px 细线，与 About 页的档案区、作品页的引文块同一套「注记」语言。
+   不加大字号 —— 这一页的正文与它同等重要，用线把它与条目分开就够了。 */
+.ny-lede{
+  font-size:13px;line-height:1.9;
+  border-left:2px solid var(--rule);padding-left:14px;
+}
+
+.ny-group{margin-top:52px}
+.ny-group-label{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  padding-bottom:10px;border-bottom:3px solid var(--rule);line-height:1;
+}
+
+/* 每条：左侧 30px 悬挂列放编号，标题与正文都从右栏起，读起来像一份编号台账。
+   条目之间用 2px 硬边分隔（与作品列表的行线同宽）；首条不画线 —— 上面已有组标题的 3px。 */
+.ny-entry{
+  display:grid;grid-template-columns:30px 1fr;column-gap:16px;
+  padding:26px 0;
+}
+.ny-entry + .ny-entry{border-top:2px solid var(--rule)}
+
+.ny-num{
+  grid-column:1;grid-row:1;
+  font-size:11px;letter-spacing:1px;color:var(--muted);
+  line-height:1.3;padding-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+
+.ny-head-row{grid-column:2;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ny-title{
+  font-size:16px;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:400;line-height:1.3;
+}
+/* 状态靠右排成一列，与标题同一基线；行宽不够时换行并仍靠右，不挤压标题 */
+.ny-status{
+  margin-left:auto;
+  font-size:11px;letter-spacing:1.5px;line-height:1.3;
+  color:var(--muted);text-transform:lowercase;
+}
+
+.ny-brief,.ny-body,.ny-meta{grid-column:2}
+.ny-brief{font-size:13px;line-height:1.7;color:var(--muted);margin-top:8px}
+.ny-body{font-size:13px;line-height:1.9;margin-top:10px}
+/* 待补材料：方括号标签，标在条目末尾，不占正文的位置 */
+.ny-meta{font-size:12px;letter-spacing:.5px;color:var(--muted);margin-top:12px}
+
+.ny-foot{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  margin-top:48px;padding-top:20px;border-top:3px solid var(--rule);
+}
+.ny-foot a{font-size:13px;color:var(--fg);text-decoration:none;padding:2px 0}
+.ny-foot a:hover{background:var(--fg);color:var(--bg)}
+.ny-date{font-size:13px;color:var(--muted)}
+
+@media(max-width:768px){
+  .not-yet-page{max-width:100%;padding:80px 5vw 48px}
+  .ny-head h1{font-size:18px;letter-spacing:2px}
+  .ny-lede{font-size:12px}
+  .ny-group{margin-top:40px}
+  .ny-group-label{font-size:10px;letter-spacing:1.5px}
+  .ny-entry{grid-template-columns:22px 1fr;column-gap:10px;padding:22px 0}
+  .ny-num{font-size:10px;padding-top:2px}
+  .ny-title{font-size:14px;letter-spacing:1px}
+  .ny-status{font-size:10px;letter-spacing:1px}
+  .ny-brief{font-size:12px}
+  .ny-body{font-size:12px}
+  .ny-meta{font-size:11px}
+  .ny-foot a,.ny-date{font-size:12px}
+}

@@ -32,7 +32,7 @@ Y_BIAS = 0.46
 #  6u104hp 产品图 —— 白背景棚拍，灰度化后整格接近纯白
 #  the-induction-mixer-2 —— 平板光产品照（均值 0.62、标准差 0.11），同样读作"空格"
 #  spectral-dissector —— 插件界面工程截图，在照片墙里读作"软件截图"，不是作品现场
-EXCLUDE = re.compile(r"^img/(6u104hp(-\d+)?|the-induction-mixer-2|spectral-dissector(-\d+)?)\.webp$")
+EXCLUDE = re.compile(r"^img/((?:6u104hp|3u68hp)(-\d+)?|the-induction-mixer-2|spectral-dissector(-\d+)?)\.webp$")
 
 
 def pool():

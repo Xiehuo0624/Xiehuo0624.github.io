@@ -35,6 +35,23 @@ App.projects = {
     }
   },
 
+  '3u68hp': {
+    layout: 'gallery',
+    title: { zh:'3U68HP', en:'3U68HP' },
+    brief: { zh:'与Ciiyte共同设计的3U 68HP可背戴Eurorack便携机箱', en:'A 3U 68HP wearable Eurorack case co-designed with Ciiyte' },
+    desc: { file: true },
+    /* Four owner-approved 2026 product photographs. The homepage crops only its visual frame;
+       the gallery retains the full compositions. White-background studio shots are excluded
+       from intro collage, like the 6U104HP product images. */
+    media: {
+      type: 'gallery',
+      sections: [
+        { label: { zh:'产品图', en:'Product' },
+          images: ['img/3u68hp.webp','img/3u68hp-2.webp','img/3u68hp-3.webp','img/3u68hp-4.webp'] }
+      ]
+    }
+  },
+
   'the-just-type-study': {
     layout: 'ecce',
     title: { zh:'The JustType Study', en:'The JustType Study' },
@@ -220,5 +237,6 @@ App.projectOrder = [
   'spectral-dissector',
   'edgedgedge',
   'ecce-homo',
+  '3u68hp',
   '6u104hp'
 ];

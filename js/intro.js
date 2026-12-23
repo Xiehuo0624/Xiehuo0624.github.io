@@ -15,7 +15,7 @@
 
   /* 与 scripts/gen-collage.py 的 EXCLUDE 必须一致：棚拍产品图、平板光产品照、
      插件界面工程截图，在照片墙里读作"空格"或"软件截图"。 */
-  var EXCLUDE = /^img\/(6u104hp(-\d+)?|the-induction-mixer-2|spectral-dissector(-\d+)?)\.webp$/;
+  var EXCLUDE = /^img\/((?:6u104hp|3u68hp)(-\d+)?|the-induction-mixer-2|spectral-dissector(-\d+)?)\.webp$/;
 
   function thumbOf(src) { return 'img/collage/' + src.split('/').pop(); }
 
