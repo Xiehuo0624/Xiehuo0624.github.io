@@ -230,9 +230,6 @@ function bakeCornerNav(html, c, lang) {
     `<a href="${esc(pageHref('about', lang))}" data-i18n="about">${esc(c.about[lang])}</a>` +
     `<a href="${esc(pageHref('changelog', lang))}" data-i18n="changelog">${esc(c.changelog[lang])}</a>`;
   const bottomLeft =
-    `<a href="${esc(projectHref('ecce-homo', lang))}" data-i18n="linkEcce">${esc(c.linkEcce[lang])}</a>` +
-    `<a href="${esc(projectHref('riverrun', lang))}" class="nav-lowercase" data-i18n="linkRiverrun">${esc(c.linkRiverrun[lang])}</a>` +
-    `<a href="${esc(projectHref('spectral-dissector', lang))}" data-i18n="linkSpectral">${esc(c.linkSpectral[lang])}</a>` +
     `<a href="${esc(pageHref('works', lang))}" class="nav-all-works" data-i18n="allWorks">${esc(c.allWorks[lang])}</a>` +
     `<a href="${esc(pageHref('not-yet', lang))}" class="nav-not-yet" data-i18n="notYet">${esc(c.notYet[lang])}</a>`;
   const toggle = `<a href="#" id="lang-toggle" data-i18n="langToggle">${esc(c.langToggle[lang])}</a>`;

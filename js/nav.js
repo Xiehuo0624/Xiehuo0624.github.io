@@ -128,13 +128,11 @@ App.renderIndexNav = function() {
 
   const bottomLeft = document.createElement('div');
   bottomLeft.className = 'nav-bottom-left';
-  /* 作品链接走 App.projectHref()：它自带语言（中文界面上就是 works/<id>/zh/），
-     所以不能再套一层 App.langHref，否则得到 works/<id>/zh/?lang=zh。 */
+  /* 首页卡片用于作品展示；导航仅保留两个栏目入口。
+     Not Yet 没有旧版 .html，使用真实目录地址避免旧 App.pageHref 兜底误指。 */
   bottomLeft.innerHTML =
-    '<a href="' + App.projectHref('ecce-homo') + '" data-i18n="linkEcce">ECCE HOMO</a>' +
-    '<a href="' + App.projectHref('riverrun') + '" class="nav-lowercase" data-i18n="linkRiverrun">riverrun</a>' +
-    '<a href="' + App.projectHref('spectral-dissector') + '" data-i18n="linkSpectral">SPECTRAL DISSECTOR</a>' +
-    '<a href="' + App.pageHref('works') + '" class="nav-all-works" data-i18n="allWorks">[ALL WORKS →]</a>';
+    '<a href="' + App.pageHref('works') + '" class="nav-all-works" data-i18n="allWorks">[ALL WORKS →]</a>' +
+    '<a href="not-yet/' + ((App.I18n && App.I18n.currentLang === 'zh') ? 'zh/' : '') + '" class="nav-not-yet" data-i18n="notYet">[NOT YET →]</a>';
   document.body.appendChild(bottomLeft);
 
   const bottomRight = document.createElement('div');

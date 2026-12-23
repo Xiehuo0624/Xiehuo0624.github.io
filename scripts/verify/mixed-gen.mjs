@@ -104,7 +104,8 @@ for (const [label, intercept, body, paths] of CASES) {
     /* 导航分两种：烤在 HTML 里的静态导航（首页、/zh/、生成页）不受 JS 世代影响，
        仍是新的目录式地址；由 nav.js 动态创建的（旧地址页面）在新旧混用时退化为旧链接。
        两种都必须是指向正确目标的可用链接 —— 这一条才是关键。 */
-    const navProjects = d.navLinks.filter(h => !/^(works|about|changelog)\.html/.test(h) && h !== '#' && h !== './');
+    const navProjects = d.navLinks.filter(h => /^(project-template\.html\?project=|works\/[^/]+\/)/.test(h) && !/^works\/zh\/$/.test(h));
+    if (d.navLinks.length) check('' + path + ' 首页栏目链接有效', d.navLinks.length === 2 && /^(works\.html|works\/)/.test(d.navLinks[0]) && /^not-yet\/(zh\/)?$/.test(d.navLinks[1]), true);
     if (navProjects.length) check(`${path} 导航里的作品链接可用`,
       navProjects.every(h => /^(project-template\.html\?project=|works\/[^/]+\/)/.test(h)), true);
     if (d.workLinks.length) check(`${path} 作品链接退化为旧链接`, d.workLinks.every(h => /^project-template\.html\?project=/.test(h)), true);

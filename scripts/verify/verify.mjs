@@ -537,7 +537,7 @@ console.log('=== 四、首页卡片与作品列表链接 ===');
   check('9 张卡片都带 data-project', info.withProject, info.cards);
   check('中文界面 riverrun 地址', info.hrefRiverrun, 'works/riverrun/zh/');
   check('强制英文 riverrun 地址', info.hrefEn, 'works/riverrun/');
-  checkTrue('导航作品链接指向目录式地址', info.navLinks.slice(0,3).every(h => /^works\//.test(h)));
+  check('左下导航恰好有作品列表与未', info.navLinks, ['works/zh/', 'not-yet/zh/']);
   check('首页固定为英文（语言写死在路径里）', info.search, '');
   await v.shot('index-zh');
   await v.close();
