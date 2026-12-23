@@ -16,6 +16,12 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
   const entries = [
     {
       date: '2026-12-23',
+      title: { zh: '未：新增八人茶壶演奏构想', en: 'NOT YET: eight-teapot performance' },
+      brief: { zh: '新增以八把实体茶壶为发声体的多人演奏构想；尚未完成实体实验。', en: 'A proposed collective performance with eight sounding teapots; the physical experiment is still pending.' },
+      media: ''
+    },
+    {
+      date: '2026-12-23',
       title: { zh: '新增 3U68HP 便携机箱', en: '3U68HP wearable Eurorack case' },
       brief: { zh: '与 Ciiyte 共同设计的 3U 68HP 机箱，新增中英文介绍与四张产品图。', en: 'A new bilingual page for the wearable Eurorack case co-designed with Ciiyte, with four product photographs.' },
       media: ''

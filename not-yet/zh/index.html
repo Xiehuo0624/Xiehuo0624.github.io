@@ -9,11 +9,11 @@
 /* 与生成页一致：只有中文界面才预载中日韩字体（英文全站走 PlainZero / DejaVu Sans Mono）。
    版本号是字形内容的 sha256 前 8 位，由 scripts/gen-cjk-main.py 写入 css/base.css；
    本页这份预载是手写模板，改字体后要跟着 base.css 一起改（verify.mjs 第十二节逐字比对）。 */
-(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=fb844521';document.head.appendChild(f);}catch(e){}})();
+(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=0b453b5f';document.head.appendChild(f);}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>未</title>
-<meta name="description" content="尚在发展的作品、工具与研究：六项已有原型或软件，四项构想与研究。">
+<meta name="description" content="尚在发展的作品、工具与研究：六项已有原型或软件，五项构想与研究。">
 <link rel="canonical" href="https://caohaoxuan.com/not-yet/zh/">
 <link rel="alternate" hreflang="en" href="https://caohaoxuan.com/not-yet/">
 <link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/not-yet/zh/">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Xiehuo — Cao Haoxuan">
 <meta property="og:title" content="未">
-<meta property="og:description" content="尚在发展的作品、工具与研究：六项已有原型或软件，四项构想与研究。">
+<meta property="og:description" content="尚在发展的作品、工具与研究：六项已有原型或软件，五项构想与研究。">
 <meta property="og:url" content="https://caohaoxuan.com/not-yet/zh/">
 <meta property="og:image" content="https://caohaoxuan.com/img/logo/shuihuo-180.png">
 <meta property="og:locale" content="zh_CN">
@@ -30,7 +30,7 @@
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=62">
+<link rel="stylesheet" href="css/base.css?v=63">
 <link rel="stylesheet" href="css/nav.css?v=4">
 <link rel="stylesheet" href="css/not-yet.css">
 <!-- 本页没有 <页面>-i18n.js：正文按语言直接写死在两份 HTML 里（同生成页的做法），
@@ -163,6 +163,15 @@
       </div>
       <p class="ny-brief">八个模拟算子与可重新连接的调制矩阵。</p>
       <p class="ny-body">这里的八算子 FM 并不试图复刻某台既有数字合成器，而是希望让算子彼此调制的关系成为演奏的一部分。现有方案采用 SSI2130，结合过零频率调制、模拟路由矩阵与数字包络。可行性审计认为可有条件推进；下一步为台架实验和行为模型。</p>
+    </article>
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">11</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING IS REAL</h3>
+        <span class="ny-status">观念</span>
+      </div>
+      <p class="ny-brief">八位演奏者，各自操纵一把茶壶。</p>
+      <p class="ny-body">作品从 Alvin Lucier 的 Nothing Is Real (Strawberry Fields Forever) 出发。八位演奏者分别操纵各自发声的茶壶，通过壶盖的开合、壶的移动与碰撞，改变声音的共鸣及空间分布。目前已有初步数字声学模型，尚未进行实体茶壶的集体演奏。</p>
     </article>
   </section>
 

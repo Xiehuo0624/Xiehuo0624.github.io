@@ -9,11 +9,11 @@
 /* 与生成页一致：只有中文界面才预载中日韩字体（英文全站走 PlainZero / DejaVu Sans Mono）。
    版本号是字形内容的 sha256 前 8 位，由 scripts/gen-cjk-main.py 写入 css/base.css；
    本页这份预载是手写模板，改字体后要跟着 base.css 一起改（verify.mjs 第十二节逐字比对）。 */
-(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=fb844521';document.head.appendChild(f);}catch(e){}})();
+(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=0b453b5f';document.head.appendChild(f);}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>NOT YET</title>
-<meta name="description" content="Works, instruments and studies in development: six prototypes or software projects, and four proposals and studies.">
+<meta name="description" content="Works, instruments and studies in development: six prototypes or software projects, and five proposals and studies.">
 <link rel="canonical" href="https://caohaoxuan.com/not-yet/">
 <link rel="alternate" hreflang="en" href="https://caohaoxuan.com/not-yet/">
 <link rel="alternate" hreflang="zh" href="https://caohaoxuan.com/not-yet/zh/">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Xiehuo — Cao Haoxuan">
 <meta property="og:title" content="NOT YET">
-<meta property="og:description" content="Works, instruments and studies in development: six prototypes or software projects, and four proposals and studies.">
+<meta property="og:description" content="Works, instruments and studies in development: six prototypes or software projects, and five proposals and studies.">
 <meta property="og:url" content="https://caohaoxuan.com/not-yet/">
 <meta property="og:image" content="https://caohaoxuan.com/img/logo/shuihuo-180.png">
 <meta property="og:locale" content="en_US">
@@ -30,7 +30,7 @@
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=62">
+<link rel="stylesheet" href="css/base.css?v=63">
 <link rel="stylesheet" href="css/nav.css?v=4">
 <link rel="stylesheet" href="css/not-yet.css">
 <!-- 本页没有 <页面>-i18n.js：正文按语言直接写死在两份 HTML 里（同生成页的做法），
@@ -163,6 +163,15 @@
       </div>
       <p class="ny-brief">Eight analogue operators with a reconfigurable modulation matrix.</p>
       <p class="ny-body">Rather than replicating an existing digital FM synthesiser, this instrument is intended to make the modulation relationships between operators part of the performance. The current design uses SSI2130 oscillators, through-zero frequency modulation, an analogue routing matrix and digital envelopes. A feasibility review supports proceeding conditionally; bench experiments and a behavioural model are the next steps.</p>
+    </article>
+    <article class="ny-entry">
+      <span class="ny-num" aria-hidden="true">11</span>
+      <div class="ny-head-row">
+        <h3 class="ny-title">NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING IS REAL</h3>
+        <span class="ny-status">concept</span>
+      </div>
+      <p class="ny-brief">Eight performers, each with a teapot of their own.</p>
+      <p class="ny-body">Taking Alvin Lucier’s Nothing Is Real (Strawberry Fields Forever) as a point of departure, eight performers would each manipulate a sounding teapot. Opening and closing lids, moving the vessels and bringing them into contact would alter the resonance and spatial distribution of sound. A preliminary digital acoustic model exists; the collective performance with physical teapots has yet to be realised.</p>
     </article>
   </section>
 

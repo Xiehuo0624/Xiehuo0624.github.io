@@ -1113,8 +1113,8 @@ console.log('=== 九、站内页目录式地址：关掉 JS 后内容仍在（�
     /* 日志正文刻意不烤（见 scripts/gen-pages.mjs）：无 JS 时只有烤好的标题与导航 */
     ['/changelog/',       { h1: 'CHANGELOG', text: 'CHANGELOG', minLinks: 2 }],
     ['/changelog/zh/',    { h1: '进程日志',  text: '进程日志', minLinks: 2 }],
-    ['/not-yet/', { h1: 'NOT YET', entries: 10, text: 'WEIQI BOARD' }],
-    ['/not-yet/zh/', { h1: '未', entries: 10, text: '围棋棋盘' }]
+    ['/not-yet/', { h1: 'NOT YET', entries: 11, text: 'WEIQI BOARD' }],
+    ['/not-yet/zh/', { h1: '未', entries: 11, text: '围棋棋盘' }]
   ];
   for (const [path, want] of CASES) {
     const v = await visit(path, { noJs: true, waitMs: 600 });
