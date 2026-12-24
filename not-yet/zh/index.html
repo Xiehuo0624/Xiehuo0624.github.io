@@ -9,7 +9,7 @@
 /* 与生成页一致：只有中文界面才预载中日韩字体（英文全站走 PlainZero / DejaVu Sans Mono）。
    版本号是字形内容的 sha256 前 8 位，由 scripts/gen-cjk-main.py 写入 css/base.css；
    本页这份预载是手写模板，改字体后要跟着 base.css 一起改（verify.mjs 第十二节逐字比对）。 */
-(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=0b453b5f';document.head.appendChild(f);}catch(e){}})();
+(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=3eb076b6';document.head.appendChild(f);}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>未</title>
@@ -30,7 +30,7 @@
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=63">
+<link rel="stylesheet" href="css/base.css?v=65">
 <link rel="stylesheet" href="css/nav.css?v=4">
 <link rel="stylesheet" href="css/not-yet.css">
 <!-- 本页没有 <页面>-i18n.js：正文按语言直接写死在两份 HTML 里（同生成页的做法），
@@ -168,16 +168,24 @@
       <span class="ny-num" aria-hidden="true">11</span>
       <div class="ny-head-row">
         <h3 class="ny-title">NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING IS REAL</h3>
-        <span class="ny-status">观念</span>
+        <span class="ny-status">数字实验</span>
       </div>
-      <p class="ny-brief">八位演奏者，各自操纵一把茶壶。</p>
-      <p class="ny-body">作品从 Alvin Lucier 的 Nothing Is Real (Strawberry Fields Forever) 出发。八位演奏者分别操纵各自发声的茶壶，通过壶盖的开合、壶的移动与碰撞，改变声音的共鸣及空间分布。目前已有初步数字声学模型，尚未进行实体茶壶的集体演奏。</p>
+      <p class="ny-brief">八只白色茶壶，围成一圈。</p>
+      <p class="ny-body">作品从 Alvin Lucier 的 <i>Nothing Is Real (Strawberry Fields Forever)</i> 出发。一段录音被分配到八只虚拟茶壶中，壶盖的开合和朝向改变声音的共鸣与辐射方向，两只虚拟麦克风拾取圆环中的声音。一只壶可能突然破碎，随后的运动由刚体物理系统计算。目前已完成数字实验，实体茶壶的集体演奏仍是一种可能。</p>
+      <figure class="ny-study-still">
+        <img src="img/not-yet/eight-teapots.png" alt="黑暗虚拟空间中围成圆环的八只相同白色茶壶" loading="lazy" decoding="async">
+        <figcaption>[数字实验静帧]</figcaption>
+      </figure>
+      <details class="ny-study-detail">
+        <summary>实验详情</summary>
+        <p>数字模型将录音分配到八个彼此重叠的频段。壶盖的几何关系控制腔体共鸣与声音方向；破碎后的运动由刚体求解器计算。目前为近似模型，尚非瓷壶的实测声学结果。</p>
+      </details>
     </article>
   </section>
 
   <footer class="ny-foot">
     <a href="works/zh/">[全部作品 →]</a>
-    <span class="ny-date">2026.12.23</span>
+    <span class="ny-date">2026.12.24</span>
   </footer>
 
 </div>

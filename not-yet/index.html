@@ -9,7 +9,7 @@
 /* 与生成页一致：只有中文界面才预载中日韩字体（英文全站走 PlainZero / DejaVu Sans Mono）。
    版本号是字形内容的 sha256 前 8 位，由 scripts/gen-cjk-main.py 写入 css/base.css；
    本页这份预载是手写模板，改字体后要跟着 base.css 一起改（verify.mjs 第十二节逐字比对）。 */
-(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=0b453b5f';document.head.appendChild(f);}catch(e){}})();
+(function(){try{if(document.documentElement.dataset.lang!=='zh')return;var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';f.href='/css/fonts/SourceHanSansSC-Regular.woff2?v=3eb076b6';document.head.appendChild(f);}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>NOT YET</title>
@@ -30,7 +30,7 @@
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" href="img/logo/shuihuo.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/logo/shuihuo-180.png?v=1">
-<link rel="stylesheet" href="css/base.css?v=63">
+<link rel="stylesheet" href="css/base.css?v=65">
 <link rel="stylesheet" href="css/nav.css?v=4">
 <link rel="stylesheet" href="css/not-yet.css">
 <!-- 本页没有 <页面>-i18n.js：正文按语言直接写死在两份 HTML 里（同生成页的做法），
@@ -168,16 +168,24 @@
       <span class="ny-num" aria-hidden="true">11</span>
       <div class="ny-head-row">
         <h3 class="ny-title">NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING NOTHING IS REAL</h3>
-        <span class="ny-status">concept</span>
+        <span class="ny-status">digital study</span>
       </div>
-      <p class="ny-brief">Eight performers, each with a teapot of their own.</p>
-      <p class="ny-body">Taking Alvin Lucier’s Nothing Is Real (Strawberry Fields Forever) as a point of departure, eight performers would each manipulate a sounding teapot. Opening and closing lids, moving the vessels and bringing them into contact would alter the resonance and spatial distribution of sound. A preliminary digital acoustic model exists; the collective performance with physical teapots has yet to be realised.</p>
+      <p class="ny-brief">Eight white teapots, arranged in a circle.</p>
+      <p class="ny-body">After Alvin Lucier’s <i>Nothing Is Real (Strawberry Fields Forever)</i>, a single recording is divided among eight virtual teapots. Opening and closing their lids changes the acoustic response and the direction of the sound. Two virtual microphones listen to the circle. A teapot may break; the subsequent motion is calculated by a rigid-body physics system. A digital study exists. A collective performance with real teapots remains a possibility.</p>
+      <figure class="ny-study-still">
+        <img src="img/not-yet/eight-teapots.png" alt="Eight identical white teapots in a circle in a dark virtual space" loading="lazy" decoding="async">
+        <figcaption>[still from the digital study]</figcaption>
+      </figure>
+      <details class="ny-study-detail">
+        <summary>Study details</summary>
+        <p>A digital model distributes the recording in eight overlapping spectral bands. Cavity response and directional radiation follow the geometry of the lids; motion after the fracture follows a rigid-body solver. The present model is an approximation, not a measured replica of a porcelain vessel.</p>
+      </details>
     </article>
   </section>
 
   <footer class="ny-foot">
     <a href="works/">[ALL WORKS →]</a>
-    <span class="ny-date">2026.12.23</span>
+    <span class="ny-date">2026.12.24</span>
   </footer>
 
 </div>

@@ -15,6 +15,12 @@ if (typeof App.injectCanonical === 'function' && typeof App.pageHref === 'functi
    * ======================================================== */
   const entries = [
     {
+      date: '2026-12-24',
+      title: { zh: '未：八只茶壶的数字实验', en: 'NOT YET: eight-teapot digital study' },
+      brief: { zh: '新增八只茶壶数字实验的中英文说明、静帧与详情。', en: 'Bilingual text, a still, and details of the eight-teapot digital study.' },
+      media: ''
+    },
+    {
       date: '2026-12-23',
       title: { zh: '未：新增八人茶壶演奏构想', en: 'NOT YET: eight-teapot performance' },
       brief: { zh: '新增以八把实体茶壶为发声体的多人演奏构想；尚未完成实体实验。', en: 'A proposed collective performance with eight sounding teapots; the physical experiment is still pending.' },

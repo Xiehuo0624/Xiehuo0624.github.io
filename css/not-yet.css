@@ -80,3 +80,13 @@
   .ny-meta{font-size:11px}
   .ny-foot a,.ny-date{font-size:12px}
 }
+
+/* Digital study still: same right-hand entry column; no audio or player. */
+.ny-study-still{grid-column:2;margin:16px 0 0;min-width:0}
+.ny-study-still img{display:block;width:100%;height:auto;max-width:100%}
+.ny-study-still figcaption{font-size:11px;line-height:1.5;color:var(--muted);margin-top:7px}
+
+.ny-study-detail{grid-column:2;margin-top:14px;font-size:12px;line-height:1.8;min-width:0}
+.ny-study-detail summary{cursor:pointer;color:var(--fg);padding:4px 0;min-height:32px}
+.ny-study-detail p{margin-top:8px}
+.ny-study-detail video{display:block;width:100%;max-width:100%;height:auto;margin-top:12px;background:#000}
